@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T22:43:00.358Z",
+  "title": "Design System: The Warriors Box",
+  "extensions": {
+    "colorMeta": {
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbon",
+        "canonical": "oklch(0.165 0.004 85)",
+        "tonalRamp": [
+          "oklch(0.18 0.002 85)",
+          "oklch(0.28 0.003 85)",
+          "oklch(0.38 0.004 85)",
+          "oklch(0.5 0.005 85)",
+          "oklch(0.62 0.006 85)",
+          "oklch(0.74 0.005 85)",
+          "oklch(0.86 0.004 85)",
+          "oklch(0.95 0.003 85)"
+        ]
+      },
+      "carbon-raised": {
+        "role": "neutral",
+        "displayName": "Carbon Raised",
+        "canonical": "oklch(0.205 0.005 85)",
+        "tonalRamp": [
+          "oklch(0.18 0.002 85)",
+          "oklch(0.28 0.003 85)",
+          "oklch(0.38 0.004 85)",
+          "oklch(0.5 0.005 85)",
+          "oklch(0.62 0.006 85)",
+          "oklch(0.74 0.005 85)",
+          "oklch(0.86 0.004 85)",
+          "oklch(0.95 0.003 85)"
+        ]
+      },
+      "carbon-muted": {
+        "role": "neutral",
+        "displayName": "Carbon Muted",
+        "canonical": "oklch(0.215 0.005 85)",
+        "tonalRamp": [
+          "oklch(0.18 0.002 85)",
+          "oklch(0.28 0.003 85)",
+          "oklch(0.38 0.004 85)",
+          "oklch(0.5 0.005 85)",
+          "oklch(0.62 0.006 85)",
+          "oklch(0.74 0.005 85)",
+          "oklch(0.86 0.004 85)",
+          "oklch(0.95 0.003 85)"
+        ]
+      },
+      "bone-ink": {
+        "role": "neutral",
+        "displayName": "Bone Ink",
+        "canonical": "oklch(0.95 0.012 85)",
+        "tonalRamp": [
+          "oklch(0.18 0.006 85)",
+          "oklch(0.28 0.008 85)",
+          "oklch(0.38 0.010 85)",
+          "oklch(0.5 0.012 85)",
+          "oklch(0.62 0.014 85)",
+          "oklch(0.74 0.011 85)",
+          "oklch(0.86 0.009 85)",
+          "oklch(0.95 0.007 85)"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "oklch(0.76 0.014 85)",
+        "tonalRamp": [
+          "oklch(0.18 0.006 85)",
+          "oklch(0.28 0.008 85)",
+          "oklch(0.38 0.010 85)",
+          "oklch(0.5 0.012 85)",
+          "oklch(0.62 0.014 85)",
+          "oklch(0.74 0.011 85)",
+          "oklch(0.86 0.009 85)",
+          "oklch(0.95 0.007 85)"
+        ]
+      },
+      "bib-gold": {
+        "role": "primary",
+        "displayName": "Bib Gold",
+        "canonical": "oklch(0.8 0.165 82)",
+        "tonalRamp": [
+          "oklch(0.18 0.066 82)",
+          "oklch(0.28 0.090 82)",
+          "oklch(0.38 0.113 82)",
+          "oklch(0.5 0.141 82)",
+          "oklch(0.62 0.160 82)",
+          "oklch(0.74 0.132 82)",
+          "oklch(0.86 0.104 82)",
+          "oklch(0.95 0.083 82)"
+        ]
+      },
+      "lane-red": {
+        "role": "secondary",
+        "displayName": "Lane Red",
+        "canonical": "oklch(0.52 0.2 24)",
+        "tonalRamp": [
+          "oklch(0.18 0.080 24)",
+          "oklch(0.28 0.109 24)",
+          "oklch(0.38 0.137 24)",
+          "oklch(0.5 0.171 24)",
+          "oklch(0.62 0.194 24)",
+          "oklch(0.74 0.160 24)",
+          "oklch(0.86 0.126 24)",
+          "oklch(0.95 0.100 24)"
+        ]
+      },
+      "tyvek": {
+        "role": "tertiary",
+        "displayName": "Tyvek",
+        "canonical": "oklch(0.94 0.014 88)",
+        "tonalRamp": [
+          "oklch(0.18 0.006 88)",
+          "oklch(0.28 0.008 88)",
+          "oklch(0.38 0.010 88)",
+          "oklch(0.5 0.012 88)",
+          "oklch(0.62 0.014 88)",
+          "oklch(0.74 0.011 88)",
+          "oklch(0.86 0.009 88)",
+          "oklch(0.95 0.007 88)"
+        ]
+      },
+      "tyvek-ink": {
+        "role": "tertiary",
+        "displayName": "Tyvek Ink",
+        "canonical": "oklch(0.18 0.005 85)",
+        "tonalRamp": [
+          "oklch(0.18 0.002 85)",
+          "oklch(0.28 0.003 85)",
+          "oklch(0.38 0.004 85)",
+          "oklch(0.5 0.005 85)",
+          "oklch(0.62 0.006 85)",
+          "oklch(0.74 0.005 85)",
+          "oklch(0.86 0.004 85)",
+          "oklch(0.95 0.003 85)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(0.95 0.012 85 / 14%)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Row heads: doubts, days, plan names, FAQ questions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Heat numbers, lane tags, bib header."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Bib number and prices, tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, 52-60ch."
+      },
+      "monogram": {
+        "displayName": "Monogram",
+        "purpose": "Initial in place of a missing coach photo; decorative, aria-hidden, temporary."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bib-drop",
+        "value": "0 24px 60px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Only on the bib, a held object."
+      },
+      {
+        "name": "pin-hole",
+        "value": "inset 0 1px 2px rgb(0 0 0 / 0.5)",
+        "purpose": "Safety-pin holes on the bib."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every reveal and entrance (src/lib/reveal.ts)."
+      },
+      {
+        "name": "stub-tear",
+        "value": "translateY(3px) rotate(1.2deg), 300ms ease-out",
+        "purpose": "Stub hover, like a ticket being torn."
+      },
+      {
+        "name": "reveal-start",
+        "value": "opacity 0.35 / translate 12-32px / clip-path inset(0 0 22% 0)",
+        "purpose": "Visible pre-reveal state; content is never hidden."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Stub CTA",
+      "kind": "button",
+      "refersTo": "button-stub",
+      "description": "The bib tear-off strip that opens WhatsApp.",
+      "html": "<a class=\"ds-stub\" href=\"#\">Pide tu clase de cortesía <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg></a>",
+      "css": ".ds-stub{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;max-width:24rem;padding:16px 24px;background:var(--primary,oklch(0.8 0.165 82));color:var(--primary-foreground,oklch(0.165 0.004 85));font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:0.025em;text-transform:uppercase;text-decoration:none;border-radius:0 0 6px 6px;transform-origin:0 0;transition:transform .3s ease-out,background-color .3s}.ds-stub:hover{transform:translateY(3px) rotate(1.2deg)}.ds-stub:focus-visible{outline:2px solid oklch(0.8 0.165 82);outline-offset:4px}"
+    },
+    {
+      "name": "Recruit Bib",
+      "kind": "custom",
+      "refersTo": "bib",
+      "description": "Signature object: tyvek panel, red header, oversized tabular number.",
+      "html": "<div class=\"ds-bib\"><div class=\"ds-bib-head\"><span>The Warriors Box</span><span>Go to the next level</span></div><div class=\"ds-bib-body\"><p class=\"ds-bib-label\">Recluta</p><p class=\"ds-bib-num\">001</p><p class=\"ds-bib-note\">Sin experiencia previa</p></div></div>",
+      "css": ".ds-bib{max-width:24rem;background:oklch(0.94 0.014 88);color:oklch(0.18 0.005 85);border-radius:6px;box-shadow:0 24px 60px -12px rgb(0 0 0/.6);transform:rotate(-2deg);font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif}.ds-bib-head{display:flex;justify-content:space-between;padding:8px 32px;background:oklch(0.52 0.2 24);color:oklch(0.97 0.01 85);font-weight:700;font-size:.875rem;text-transform:uppercase;border-radius:6px 6px 0 0}.ds-bib-body{padding:20px 24px 24px}.ds-bib-label{margin:0;font-weight:800;font-size:1.5rem;text-transform:uppercase}.ds-bib-num{margin:0;font-weight:900;font-size:6rem;line-height:.85;font-variant-numeric:tabular-nums}.ds-bib-note{margin:12px 0 0;font-family:Archivo,sans-serif;font-size:.875rem;opacity:.75}"
+    },
+    {
+      "name": "Heat Chip",
+      "kind": "chip",
+      "refersTo": "heat-chip",
+      "description": "One class slot in the schedule heat sheet.",
+      "html": "<div class=\"ds-heat\"><span class=\"ds-heat-n\">Heat 1</span><span class=\"ds-heat-t\">5:00 a. m.</span></div>",
+      "css": ".ds-heat{display:flex;flex-direction:column;justify-content:space-between;width:8rem;min-height:80px;padding:10px 12px;border:1px solid oklch(0.95 0.012 85/14%);border-radius:6px;background:oklch(0.205 0.005 85);color:oklch(0.95 0.012 85);font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums}.ds-heat-n{font-size:.75rem;font-weight:700;text-transform:uppercase;color:oklch(0.76 0.014 85)}.ds-heat-t{font-size:1.25rem;font-weight:800}.ds-heat:hover{border-color:oklch(0.8 0.165 82/60%)}"
+    },
+    {
+      "name": "Lane Tag",
+      "kind": "chip",
+      "refersTo": "lane-tag",
+      "description": "Lane label on photo corners.",
+      "html": "<span class=\"ds-lane\">Carril 1</span>",
+      "css": ".ds-lane{display:inline-block;padding:8px 16px;background:oklch(0.165 0.004 85);color:oklch(0.8 0.165 82);font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:700;font-size:.875rem;letter-spacing:.025em;text-transform:uppercase;border-radius:0 0 6px 0}"
+    },
+    {
+      "name": "Plan Row",
+      "kind": "card",
+      "description": "Ruled results-table row for a plan.",
+      "html": "<div class=\"ds-plan\"><span class=\"ds-plan-n\">Estudiante</span><span class=\"ds-plan-c\">Hasta 22 años</span><span class=\"ds-plan-p\">$ 125.000<small>al mes</small></span></div>",
+      "css": ".ds-plan{display:grid;grid-template-columns:14rem 1fr auto;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid oklch(0.95 0.012 85/14%);color:oklch(0.95 0.012 85)}.ds-plan-n,.ds-plan-p{font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:900;font-size:1.875rem;text-transform:uppercase;font-variant-numeric:tabular-nums}.ds-plan-c{font-family:Archivo,sans-serif;color:oklch(0.76 0.014 85)}.ds-plan-p small{display:block;font-family:Archivo,sans-serif;font-size:.875rem;font-weight:400;text-transform:none;color:oklch(0.76 0.014 85)}"
+    },
+    {
+      "name": "Lane Tape",
+      "kind": "custom",
+      "description": "Gold over red start line.",
+      "html": "<div class=\"ds-tape\"></div>",
+      "css": ".ds-tape{height:6px;width:100%;background:linear-gradient(to bottom,oklch(0.8 0.165 82) 0 3px,oklch(0.52 0.2 24) 3px 6px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Heat Sheet",
+    "overview": "Visiting the site is enlisting in the legion. The page reads as the program of a CrossFit competition: the visitor receives a recruit bib, the schedule is a list of heats, the plans are entry categories, and every section is ruled like a results table. It refuses the default dark-gym page of a hero, icon cards and a price grid.\n\nThe ground is carbon, the voice is heavy condensed capitals, and color is spent sparingly: gold marks what you can act on or must notice, red is lane tape and strike-through, bone is paper you hold (the bib, the entry ticket). Photography is always real people from the box; the type and rules carry the rest.",
+    "keyCharacteristics": [
+      "Real photos of the community, never stock or generated people.",
+      "Condensed uppercase display at large sizes, tabular numerals for times and prices.",
+      "Thin horizontal rules instead of cards; content lives in ruled rows.",
+      "One signature object, the bib, whose tear-off stub is the call to action.",
+      "Motion starts from a visible state and settles with an exponential ease-out."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Means Act Rule",
+        "body": "Gold marks what can be acted on or the one thing to notice in a row (plan name, last heat). A gold block that is not interactive must be a label, never a decorative fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Rule",
+        "body": "Tyvek appears only on objects you would hold in your hand at an event: bibs and tickets. Sections and cards never use it as a background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every time, price, heat or lane number uses `.tabular` (tabular and lining numerals) so columns align like a results board.",
+        "section": "typography"
+      },
+      {
+        "name": "The Six-Rem Ceiling",
+        "body": "Readable text never exceeds 6rem (the decorative monogram is the only exception) and tracking never goes below -0.01em; the condensed face already reads loud.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Object Rule",
+        "body": "Only physical objects (the bib) cast shadows. Rows, chips, panels and photos stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use real photos of the box and its people, with descriptive alt text.",
+      "**Do** write UI copy in Spanish with *tú*, and keep \"Familia Warriors\" and \"Go to the next level\" as written.",
+      "**Do** start every reveal from a visible state (dimmed, offset or partly clipped) and finish with `easeOutExpo` (`[0.16, 1, 0.3, 1]`); respect `prefers-reduced-motion`.",
+      "**Do** keep the headline (the LCP element) at full opacity from the first paint; animate it with transform only.",
+      "**Do** use theme tokens (`bg-primary`, `text-tape`, `bg-bib`, `bg-blood`), never literal colors, in components."
+    ],
+    "donts": [
+      "**Don't** use stock or AI-generated photos that pass as the box.",
+      "**Don't** use the lambda (Λ) shield motif; identitarian groups have appropriated it.",
+      "**Don't** use icon-plus-heading card grids, kickers or eyebrows above headings, gradient text, or hard offset shadows.",
+      "**Don't** use gold for decoration or red for actions.",
+      "**Don't** add a third bib to a page; it stops being the ticket and becomes wallpaper."
+    ]
+  }
+}
