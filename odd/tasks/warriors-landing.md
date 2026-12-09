@@ -23,8 +23,8 @@ Branch: to be created from `main` before the first component commit. Delivery st
 |---|---|---|---|---|
 | T1 | S5 | inline | done | `src/assets/brand/logo-warriors-box.png` (792×796 source, transparent background) |
 | T2 | S1 | inline | done | `PRODUCT.md` (init interview: beginners as primary audience; differentiators community, coaches, competition, track record) |
-| T3 | S1, S3 | inline | pending | Visual world + tokens (impeccable new-work, DESIGN.md, `@theme`) |
-| T4 | S2, S3 | inline | pending | Home funnel sections + CMS schema |
+| T3 | S1, S3 | inline | done | Direction "Hoja de heats" picked by the user; tokens + fonts in 8c85560. DESIGN.md pending at finish |
+| T4 | S2, S3, S7–S9, S11 | inline | done | 0d2ff2c: hero bib, recruit objections, modalities, legion wall, heats, plans, FAQ, closing bib; build green, detector clean, desktop + mobile shots reviewed |
 | T5 | S4 | inline | pending | Nosotros page + CMS schema + DECISIONS entry (two pages) |
 | T6 | S2–S4 | inline | pending | SEO/JSON-LD, accessibility and Lighthouse checks |
 
@@ -40,3 +40,6 @@ Branch: to be created from `main` before the first component commit. Delivery st
 - **L8 (2026-12-09):** The user signed in to Instagram in the pane. The API shortcut was blocked by the permission classifier, so we collected the feed from the DOM (286 items) and downloaded the first slide of 43 posts from 2024–2026. 31 photos selected and optimized to 1600 px (5.8 MB): entreno-*, legion-*, competencia-*, retrato-*. Also found: address Cra 1 # 61A-30 and "Planes desde $100 mensuales" (Jan 2025, to confirm).
 - **L9 (2026-12-09), user, verbatim:** "en mi caso era porque yo iba al gimnasio solo por mi cuenta y para allá me costaba mucho ir, me daba mucha pereza, no tenía disciplina, a veces entrenaba cualquier cosa y decidí pues como usar una modalidad que fuese retadora, que me acondicionara mucho, que ayudarme pues en el tema como de salud en el futuro y que al tener un profesor y un grupo pues me diera mayor adherencia, ya y fui allá, fueron muy amables, han sido muy amables, nunca había hecho crossfit y ya, me parece que se entrena muy bien y muy chévere". The plans and schedule flyers were also shared and captured in PRODUCT.md. Two schedule flyers disagree; the detailed one is assumed current. Portraits renamed to `coach-angie` and `miembro-*`.
 - **Next:** T3 visual direction with impeccable (concept-seed round).
+
+- L10 (2026-12-09): User picked the assigned direction "Hoja de heats". On languages the user said: "es reversible tiene algún costo hacerlo reversible yo lo dejaría solo en español pero pues mañana quisiera preguntarlo y si es reversible pues no tendría ningún problema con que quede solo en español". Spanish only shipped (67cc735, D-015); reverting is two config lines plus translated content.
+- L11: Home funnel built (0d2ff2c). Open: confirm current schedule flyer, Pareja condition wording, Valera unit, and whether physiotherapy is offered. Next: T5 Nosotros (Angie + Victor placeholder, values) and link it from the legion section and nav.
