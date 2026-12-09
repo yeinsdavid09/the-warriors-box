@@ -23,9 +23,10 @@ Branch: to be created from `main` before the first component commit. Delivery st
 |---|---|---|---|---|
 | T1 | S5 | inline | done | `src/assets/brand/logo-warriors-box.png` (792×796 source, transparent background) |
 | T2 | S1 | inline | done | `PRODUCT.md` (init interview: beginners as primary audience; differentiators community, coaches, competition, track record) |
-| T3 | S1, S3 | inline | done | Direction "Hoja de heats" picked by the user; tokens + fonts in 8c85560. DESIGN.md pending at finish |
+| T3 | S1, S3 | inline | done | Direction "Hoja de heats" picked by the user; tokens + fonts in 8c85560; DESIGN.md + sidecar in 4502a85 |
 | T4 | S2, S3, S7–S9, S11 | inline | done | 0d2ff2c: hero bib, recruit objections, modalities, legion wall, heats, plans, FAQ, closing bib; build green, detector clean, desktop + mobile shots reviewed |
 | T5 | S4, S10 | inline | done | ee2da21: values, coaches (Angie photo, Victor initial), competition, closing bib; D-016 in 67cc735 |
+| T7 | S1, S3, S6 | inline | done | 1acd40a + 4502a85: impeccable finish review (degraded inline path, no reviewer agent installed): disposition fix, 3 fixes scored resolved; first-viewport gates pass on both pages; provenance embedded in 44 rasters |
 | T6 | S2–S4 | inline | done | 9835a67: Lighthouse (local build) mobile home 97/100/100/100, Nosotros 95/100/100/100; desktop 99–100 all |
 
 ## Log
@@ -45,3 +46,4 @@ Branch: to be created from `main` before the first component commit. Delivery st
 - L11: Home funnel built (0d2ff2c). Open: confirm current schedule flyer, Pareja condition wording, Valera unit, and whether physiotherapy is offered. Next: T5 Nosotros (Angie + Victor placeholder, values) and link it from the legion section and nav.
 - L12 (2026-12-09): User on the home: "Que chulo, que super linda. vamos a la siguiente. Cuando valide con los chivos del gym hacemos un repaso". Nosotros built (ee2da21). Confirm with the gym: coach bios and roles, other coaches, Victor photo. Next: T6 SEO/a11y/Lighthouse, then DESIGN.md and finish review.
 - L13 (2026-12-09): User: "dale, sigue con SEO y Lighthouse, que lindo, me encanta!". T6 done (9835a67). Pending outside code: production domain for `site` (canonical, og:image, sitemap, robots). Next: DESIGN.md + impeccable finish review.
+- L14 (2026-12-09): User: "Sí, sigue". Finish review ran inline (impeccable-finish-reviewer and documenter agents not installed). Fixes: visible-state reveals, stamped bib number, softened "La mayoría tampoco" claim, contract FIRST VIEWPORT updated. Pre-existing starter drift left unrepaired: Header dialog backdrop rgb(0 0 0 / 0.5) and shadcn button text-[0.8rem]. Feature complete pending client content review and the production domain.
