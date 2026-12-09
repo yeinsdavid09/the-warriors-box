@@ -26,7 +26,7 @@ Branch: to be created from `main` before the first component commit. Delivery st
 | T3 | S1, S3 | inline | done | Direction "Hoja de heats" picked by the user; tokens + fonts in 8c85560. DESIGN.md pending at finish |
 | T4 | S2, S3, S7–S9, S11 | inline | done | 0d2ff2c: hero bib, recruit objections, modalities, legion wall, heats, plans, FAQ, closing bib; build green, detector clean, desktop + mobile shots reviewed |
 | T5 | S4, S10 | inline | done | ee2da21: values, coaches (Angie photo, Victor initial), competition, closing bib; D-016 in 67cc735 |
-| T6 | S2–S4 | inline | pending | SEO/JSON-LD, accessibility and Lighthouse checks |
+| T6 | S2–S4 | inline | done | 9835a67: Lighthouse (local build) mobile home 97/100/100/100, Nosotros 95/100/100/100; desktop 99–100 all |
 
 ## Log
 
@@ -44,3 +44,4 @@ Branch: to be created from `main` before the first component commit. Delivery st
 - L10 (2026-12-09): User picked the assigned direction "Hoja de heats". On languages the user said: "es reversible tiene algún costo hacerlo reversible yo lo dejaría solo en español pero pues mañana quisiera preguntarlo y si es reversible pues no tendría ningún problema con que quede solo en español". Spanish only shipped (67cc735, D-015); reverting is two config lines plus translated content.
 - L11: Home funnel built (0d2ff2c). Open: confirm current schedule flyer, Pareja condition wording, Valera unit, and whether physiotherapy is offered. Next: T5 Nosotros (Angie + Victor placeholder, values) and link it from the legion section and nav.
 - L12 (2026-12-09): User on the home: "Que chulo, que super linda. vamos a la siguiente. Cuando valide con los chivos del gym hacemos un repaso". Nosotros built (ee2da21). Confirm with the gym: coach bios and roles, other coaches, Victor photo. Next: T6 SEO/a11y/Lighthouse, then DESIGN.md and finish review.
+- L13 (2026-12-09): User: "dale, sigue con SEO y Lighthouse, que lindo, me encanta!". T6 done (9835a67). Pending outside code: production domain for `site` (canonical, og:image, sitemap, robots). Next: DESIGN.md + impeccable finish review.
