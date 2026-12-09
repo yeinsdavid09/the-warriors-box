@@ -21,7 +21,7 @@ const { competencia } = Astro.props;
       {
         competencia.fotos.map((item) => (
           <li class="overflow-hidden rounded-md" data-podium-photo>
-            <Image src={item.foto} alt={item.foto_alt} widths={[400, 700]} sizes="(min-width: 640px) 33vw, 100vw" class="aspect-[4/5] w-full object-cover" />
+            <Image src={item.foto} alt={item.foto_alt} widths={[360, 560, 800]} sizes="(min-width: 1152px) 22rem, (min-width: 640px) 33vw, 100vw" class="aspect-[4/5] w-full object-cover" />
           </li>
         ))
       }

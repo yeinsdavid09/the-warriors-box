@@ -57,7 +57,7 @@ const jsonLd = {
   image: shareImage,
   telephone: settings.whatsapp,
   email: settings.email,
-  address: settings.direccion,
+  address: settings.direccion ? { '@type': 'PostalAddress', streetAddress: settings.direccion, ...siteConfig.address } : undefined,
   sameAs: settings.redes?.map((red) => red.url),
 };
 // Escape "<" so content can never close the script tag.
@@ -69,6 +69,7 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       // Reveal animations hide content only when motion is allowed and JS runs (src/lib/reveal.ts).
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion-ok");

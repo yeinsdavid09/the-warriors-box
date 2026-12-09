@@ -23,7 +23,8 @@ const lanes = [1, 2, 3, 4, 5, 6, 7, 8];
   <Image
     src={hero.fondo}
     alt={hero.fondo_alt}
-    widths={[640, 1024, 1600]}
+    widths={[480, 828, 1200, 1600]}
+    quality={70}
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
@@ -75,7 +76,8 @@ const lanes = [1, 2, 3, 4, 5, 6, 7, 8];
     const copy = document.querySelectorAll('[data-hero-copy] > *');
     const lanes = document.querySelectorAll('[data-lane-rail] li');
 
-    animate(copy, { opacity: [0, 1], transform: ['translateY(32px)', 'none'] }, { duration: 0.9, delay: stagger(0.12), ease: easeOutExpo });
+    // Transform only: the headline is the LCP element and must paint at full opacity.
+    animate(copy, { transform: ['translateY(32px)', 'none'] }, { duration: 0.9, delay: stagger(0.12), ease: easeOutExpo });
     animate(lanes, { opacity: [0, 1], transform: ['translateX(-12px)', 'none'] }, { duration: 0.6, delay: stagger(0.05, { startDelay: 0.2 }), ease: easeOutExpo });
     if (bib) {
       const rest = getComputedStyle(bib).rotate === 'none' ? '0deg' : getComputedStyle(bib).rotate;

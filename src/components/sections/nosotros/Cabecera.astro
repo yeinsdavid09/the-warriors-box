@@ -14,7 +14,8 @@ const { cabecera } = Astro.props;
   <Image
     src={cabecera.foto}
     alt={cabecera.foto_alt}
-    widths={[640, 1024, 1600]}
+    widths={[480, 828, 1200, 1600]}
+    quality={70}
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
@@ -33,6 +34,6 @@ const { cabecera } = Astro.props;
   import { easeOutExpo, prefersReducedMotion } from '@/lib/reveal';
 
   if (!prefersReducedMotion()) {
-    animate(document.querySelectorAll('[data-about-copy] > *'), { opacity: [0, 1], transform: ['translateY(32px)', 'none'] }, { duration: 0.9, delay: stagger(0.12), ease: easeOutExpo });
+    animate(document.querySelectorAll('[data-about-copy] > *'), { transform: ['translateY(32px)', 'none'] }, { duration: 0.9, delay: stagger(0.12), ease: easeOutExpo });
   }
 </script>

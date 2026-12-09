@@ -7,4 +7,6 @@ export const siteConfig = {
   currency: 'COP',
   /** BCP 47 region used to format numbers and prices together with the page language. */
   region: 'CO',
+  /** schema.org PostalAddress parts added to the CMS street address in the JSON-LD (local SEO). */
+  address: { addressLocality: 'Cali', addressRegion: 'Valle del Cauca', addressCountry: 'CO' },
 } as const;
