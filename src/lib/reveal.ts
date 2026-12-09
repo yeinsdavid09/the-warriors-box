@@ -1,5 +1,5 @@
 // Runs a callback once per element when it scrolls into view.
-// Content is visible by default: elements are only hidden by `.motion-ok` CSS,
+// Content is always visible: before the reveal, `.motion-ok` CSS only dims or offsets it,
 // a class added in <head> when the visitor has not asked for reduced motion.
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -43,7 +43,8 @@ const { recluta } = Astro.props;
     background-size: 0% 0.14em;
   }
   :global(.motion-ok) [data-objection]:not([data-revealed]) > p:last-child {
-    opacity: 0;
+    opacity: 0.35;
+    transform: translateY(12px);
   }
 </style>
 
@@ -52,6 +53,6 @@ const { recluta } = Astro.props;
   import { easeOutExpo, onReveal } from '@/lib/reveal';
 
   onReveal('#recluta [data-objection]', (row) => {
-    animate(row.lastElementChild!, { opacity: [0, 1], transform: ['translateY(12px)', 'none'] }, { duration: 0.8, delay: 0.55, ease: easeOutExpo });
+    animate(row.lastElementChild!, { opacity: [0.35, 1], transform: ['translateY(12px)', 'none'] }, { duration: 0.8, delay: 0.55, ease: easeOutExpo });
   }, 0.6);
 </script>

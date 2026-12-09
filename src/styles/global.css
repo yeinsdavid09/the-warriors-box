@@ -128,11 +128,6 @@
   }
 }
 
-/* Reveal: hidden only before the element enters the viewport, and only with motion allowed. */
-.motion-ok [data-reveal]:not([data-revealed]) {
-  opacity: 0;
-}
-
 @layer components {
   /* Painted lane tape: the box's gold and red, used as dividers between heats. */
   .lane-tape {

@@ -31,7 +31,8 @@ const { competencia } = Astro.props;
 
 <style>
   :global(.motion-ok) [data-podium]:not([data-revealed]) [data-podium-photo] {
-    opacity: 0;
+    transform: translateY(32px);
+    clip-path: inset(0 0 22% 0);
   }
 </style>
 
@@ -43,7 +44,7 @@ const { competencia } = Astro.props;
   onReveal('#competencia [data-podium]', (podium) => {
     animate(
       podium.querySelectorAll('[data-podium-photo]'),
-      { opacity: [0, 1], transform: ['translateY(48px)', 'none'] },
+      { transform: ['translateY(32px)', 'none'], clipPath: ['inset(0 0 22% 0)', 'inset(0 0 0% 0)'] },
       { duration: 0.9, delay: stagger(0.1), ease: easeOutExpo },
     );
   }, 0.2);

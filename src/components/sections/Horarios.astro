@@ -61,7 +61,8 @@ const ui = useTranslations(locale);
 
 <style>
   :global(.motion-ok) [data-heat-day]:not([data-revealed]) [data-heat] {
-    opacity: 0;
+    opacity: 0.35;
+    transform: perspective(400px) rotateX(-40deg);
   }
 </style>
 
@@ -74,7 +75,7 @@ const ui = useTranslations(locale);
   onReveal('#horarios [data-heat-day]', (day) => {
     animate(
       day.querySelectorAll('[data-heat]'),
-      { opacity: [0, 1], transform: ['perspective(400px) rotateX(-75deg)', 'none'] },
+      { opacity: [0.35, 1], transform: ['perspective(400px) rotateX(-40deg)', 'none'] },
       { duration: 0.6, delay: stagger(0.05), ease: easeOutExpo },
     );
   }, 0.3);
