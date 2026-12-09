@@ -3,8 +3,8 @@
 
 backend:
   name: github
-  # Demo values for this template's own site. Replace both per client (docs/DESPLIEGUE.md).
-  repo: yeinsdavid09/simple-headless-cms
+  # base_url still points to the bare Worker: create the "the-warriors-box" tenant and use its /t/ URL (docs/DESPLIEGUE.md).
+  repo: yeinsdavid09/the-warriors-box
   branch: main
   # Sign-in through Sveltia CMS Additions: editors use a username and password,
   # no GitHub account needed (D-007). One Additions Worker serves every client site.
