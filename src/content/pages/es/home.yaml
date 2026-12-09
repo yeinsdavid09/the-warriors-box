@@ -1,28 +1,156 @@
+seo:
+  titulo: CrossFit y entrenamiento funcional en Cali
+  descripcion: Box de CrossFit y funcional en Cali. Coaches que te acompañan desde cero. Pide tu clase de cortesía por WhatsApp.
 hero:
-  titulo: Lorem ipsum dolor sit amet CONSECTUR
-  subtitulo: Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-  cta: Lorem ipsum dolor
-  fondo: ../../../assets/uploads/hero-placeholder.png
-  fondo_alt: Imagen de ejemplo
+  titulo: Aquí no entrenas solo. Entrenas con la legión.
+  subtitulo: CrossFit y entrenamiento funcional en Cali, con coaches que te acompañan desde tu primera clase. Esa primera clase es de cortesía.
+  cta: Pide tu clase de cortesía
+  fondo: ../../../assets/uploads/legion-bandera.jpg
+  fondo_alt: Grupo de atletas de The Warriors Box posando con la bandera del box
+  dorsal_etiqueta: Recluta
+  dorsal_numero: "001"
+  dorsal_nota: Sin experiencia previa
+recluta:
+  titulo: Todo guerrero empezó como recluta
+  texto: Nadie llega sabiendo. Cada ejercicio se adapta a tu nivel y un coach te corrige en cada repetición.
+  cambios:
+    - antes: Nunca he hecho CrossFit
+      despues: La mayoría tampoco. Empiezas en Scaled, con los mismos movimientos y el peso que tu cuerpo aguanta hoy.
+    - antes: Me da pereza entrenar solo
+      despues: Aquí la clase tiene hora, coach y grupo. Eso es lo que te hace volver al día siguiente.
+    - antes: No sé qué entrenar
+      despues: Cada clase ya viene planeada. Llegas, calientas y el coach te explica el entrenamiento del día.
+    - antes: Me da miedo lesionarme
+      despues: Primero aprendes la técnica. El peso sube cuando el movimiento está bien hecho, no antes.
+modalidades:
+  titulo: ¿Qué es CrossFit? ¿Qué es funcional?
+  texto: Dos formas de entrenar con el mismo objetivo, que tu cuerpo rinda más en el box y en la vida diaria.
+  items:
+    - nombre: CrossFit
+      resumen: Entrenamiento de alta intensidad que mezcla levantamiento de pesas, gimnasia y cardio. El entrenamiento cambia cada día, así que el cuerpo nunca se acostumbra.
+      pasos:
+        - Calentamiento y movilidad
+        - Técnica del movimiento del día, con el coach
+        - WOD, el entrenamiento del día, adaptado a tu nivel
+        - Estiramiento y cierre con el grupo
+      para_quien: Para quien quiere un reto, ganar fuerza y condición física.
+      foto: ../../../assets/uploads/entreno-front-squat.jpg
+      foto_alt: Atleta haciendo una sentadilla frontal con barra mientras otra atleta entrena detrás
+    - nombre: Funcional
+      resumen: Ejercicios con tu propio peso, kettlebells, mancuernas y cajones, basados en lo que haces todos los días, como empujar, halar, cargar, saltar y agacharte.
+      pasos:
+        - Calentamiento y movilidad
+        - Circuito por estaciones
+        - Trabajo de core
+        - Estiramiento y cierre con el grupo
+      para_quien: Para quien empieza de cero o quiere moverse mejor y bajar de peso.
+      foto: ../../../assets/uploads/entreno-kettlebell.jpg
+      foto_alt: Atleta entrenando con una kettlebell
+legion:
+  titulo: No te inscribes a un gimnasio. Te unes a la Familia Warriors.
+  texto: Entrenamos juntos, competimos juntos y celebramos juntos. Desde la primera clase eres parte de la legión.
+  fotos:
+    - foto: ../../../assets/uploads/legion-grupo-mural.jpg
+      foto_alt: La comunidad de The Warriors Box frente al mural del box
+    - foto: ../../../assets/uploads/competencia-podio.jpg
+      foto_alt: Atletas del box en el podio de una competencia
+    - foto: ../../../assets/uploads/entreno-sonrisa.jpg
+      foto_alt: Atleta sonriendo durante el entrenamiento
+    - foto: ../../../assets/uploads/legion-celebracion.jpg
+      foto_alt: El grupo celebrando después de un entrenamiento
+    - foto: ../../../assets/uploads/competencia-bandera-1.jpg
+      foto_alt: Atletas con la bandera de The Warriors Box en una competencia
+    - foto: ../../../assets/uploads/legion-noche-grupo.jpg
+      foto_alt: Grupo de la clase de la noche
+horarios:
+  titulo: Escoge tu heat
+  texto: Clases cada hora, en la mañana y en la tarde. Escoge la que mejor te quede.
+  bloques:
+    - dias: Lunes a viernes
+      clases:
+        - hora: 5:00 a. m.
+        - hora: 6:00 a. m.
+        - hora: 7:00 a. m.
+        - hora: 8:00 a. m.
+        - hora: 9:00 a. m.
+          nota: Última de la mañana
+        - hora: 4:00 p. m.
+        - hora: 5:00 p. m.
+        - hora: 6:00 p. m.
+        - hora: 7:00 p. m.
+        - hora: 8:00 p. m.
+          nota: Última clase
+      nota: En la tarde, funcional desde las 5:00 p. m.
+    - dias: Sábados
+      clases:
+        - hora: 7:00 a. m.
+        - hora: 8:00 a. m.
+        - hora: 9:00 a. m.
+        - hora: 10:00 a. m.
+        - hora: 11:00 a. m. – 12:30 p. m.
+          nota: Última clase
+    - dias: Festivos
+      clases:
+        - hora: 9:00 a. m.
+        - hora: 10:00 a. m.
+        - hora: 11:00 a. m. – 12:30 p. m.
+          nota: Última clase
+  cerrado: Domingos no hay clases
 planes:
-  - nombre: Lorem
-    precio: 100000
-    destacado: false
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-  - nombre: Ipsum
-    precio: 250000
-    destacado: true
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-      - Sed do eiusmod tempor
-  - nombre: Dolor
-    precio: 400000
-    destacado: false
-    beneficios:
-      - Lorem ipsum dolor sit amet
-      - Consectetur adipiscing elit
-      - Sed do eiusmod tempor
-      - Incididunt ut labore
+  titulo: Escoge tu categoría
+  texto: Precios en pesos colombianos. Pregúntanos por WhatsApp cuál te conviene.
+  cortesia:
+    titulo: Tu primera clase es gratis
+    texto: Escríbenos por WhatsApp, escoge tu heat y ven a probar. Sin compromiso.
+  items:
+    - nombre: CrossFit
+      precio: 150000
+      unidad: al mes
+      destacado: true
+    - nombre: Funcional
+      precio: 130000
+      unidad: al mes
+      destacado: true
+    - nombre: Pareja
+      precio: 280000
+      unidad: al mes
+      condicion: Para dos personas
+      destacado: false
+    - nombre: Estudiante
+      precio: 125000
+      unidad: al mes
+      condicion: Hasta 22 años
+      destacado: false
+    - nombre: Valera
+      precio: 120000
+      condicion: 12 entrenos en un mes
+      destacado: false
+    - nombre: Reactívate
+      precio: 115000
+      unidad: al mes
+      condicion: Si llevas más de 3 meses sin entrenar
+      destacado: false
+    - nombre: Brunch Time
+      precio: 110000
+      unidad: al mes
+      condicion: Solo clases de 6, 8 y 9 a. m.
+      destacado: false
+    - nombre: Clase suelta
+      precio: 15000
+      unidad: por clase
+      destacado: false
+preguntas:
+  titulo: Preguntas de recluta
+  items:
+    - pregunta: ¿Necesito experiencia o estar en forma?
+      respuesta: No. Todos los ejercicios se adaptan a tu nivel. Empiezas con poco peso y el coach te enseña la técnica desde cero.
+    - pregunta: ¿Cómo agendo la clase de cortesía?
+      respuesta: Escríbenos por WhatsApp, dinos qué horario te queda mejor y te esperamos. La primera clase no tiene costo.
+    - pregunta: ¿Qué llevo a mi primera clase?
+      respuesta: Ropa cómoda para entrenar, tenis, toalla y agua.
+    - pregunta: ¿Dónde quedan?
+      respuesta: "En la Carrera 1 # 62-00, al lado del Dollarcity de La Primera, en Cali."
+cierre:
+  titulo: Tu dorsal te está esperando
+  texto: Escríbenos, escoge tu heat y ven a tu primera clase. El resto lo hacemos juntos.
+  cta: Pide tu clase de cortesía

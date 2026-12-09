@@ -1,17 +1,17 @@
-nombre: Marca Ejemplo
-descripcion: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
-whatsapp: "+573001234567"
-whatsapp_mensaje: Hola, quiero más información
-email: hola@ejemplo.com
-direccion: "Calle 00 # 00-00, Ciudad"
+nombre: The Warriors Box
+descripcion: Box de CrossFit y entrenamiento funcional en Cali. Coaches que te acompañan desde tu primera clase. Go to the next level.
+logo: ../../../assets/uploads/logo-warriors-box.png
+whatsapp: "+573046846659"
+whatsapp_mensaje: Hola, quiero agendar mi clase de cortesía en The Warriors Box
+direccion: "Carrera 1 # 62-00, al lado del Dollarcity de La Primera, Cali"
 horarios:
   - dias: Lunes a viernes
-    horas: 8:00 a. m. – 6:00 p. m.
+    horas: 5:00 – 10:00 a. m. y 4:00 – 9:00 p. m.
   - dias: Sábados
-    horas: 9:00 a. m. – 1:00 p. m.
+    horas: 7:00 a. m. – 12:30 p. m.
+  - dias: Festivos
+    horas: 9:00 a. m. – 12:30 p. m.
 redes:
   - red: instagram
-    url: https://instagram.com/
-  - red: facebook
-    url: https://facebook.com/
-seo_imagen: ../../../assets/uploads/hero-placeholder.png
+    url: https://www.instagram.com/thewarriorsboxx/
+seo_imagen: ../../../assets/uploads/legion-bandera.jpg

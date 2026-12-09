@@ -1,8 +1,10 @@
 enlaces:
-  - texto: Inicio
-    destino: "#inicio"
+  - texto: Qué es
+    destino: "#modalidades"
+  - texto: Horarios
+    destino: "#horarios"
   - texto: Planes
     destino: "#planes"
   - texto: Contacto
     destino: "#contacto"
-boton: Escríbenos
+boton: Clase de cortesía

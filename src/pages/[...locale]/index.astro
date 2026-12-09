@@ -1,9 +1,18 @@
 ---
+// Home: a sales funnel toward the free trial class on WhatsApp (PRODUCT.md, D-016).
+// Order: enlist (hero) → every warrior was a recruit → what the training is → the legion →
+// pick a heat → pick a category → questions → the bib again.
 import type { GetStaticPaths } from 'astro';
 import { getEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Hero from '@/components/sections/Hero.astro';
+import Recluta from '@/components/sections/Recluta.astro';
+import Modalidades from '@/components/sections/Modalidades.astro';
+import Legion from '@/components/sections/Legion.astro';
+import Horarios from '@/components/sections/Horarios.astro';
 import Planes from '@/components/sections/Planes.astro';
+import Preguntas from '@/components/sections/Preguntas.astro';
+import Cierre from '@/components/sections/Cierre.astro';
 import { locales, localeSegment, type Locale } from '@/i18n/config';
 import { whatsappLink } from '@/lib/whatsapp';
 
@@ -21,18 +30,19 @@ if (!settings || !home) {
   throw new Error(`Missing content for locale "${locale}": settings/${locale}/general.yaml or pages/${locale}/home.yaml`);
 }
 
-const { seo, hero, planes } = home.data;
+const { seo, hero, recluta, modalidades, legion, horarios, planes, preguntas, cierre } = home.data;
+const marca = settings.data.nombre;
 const whatsappUrl = whatsappLink(settings.data.whatsapp, settings.data.whatsapp_mensaje);
+const dorsal = { etiqueta: hero.dorsal_etiqueta, numero: hero.dorsal_numero, nota: hero.dorsal_nota };
 ---
 
 <Base locale={locale} title={seo?.titulo} description={seo?.descripcion ?? hero.subtitulo} image={seo?.imagen}>
-  <Hero
-    titulo={hero.titulo}
-    subtitulo={hero.subtitulo}
-    cta={hero.cta}
-    whatsappUrl={whatsappUrl}
-    fondo={hero.fondo}
-    fondoAlt={hero.fondo_alt}
-  />
+  <Hero locale={locale} hero={hero} marca={marca} whatsappUrl={whatsappUrl} />
+  <Recluta recluta={recluta} />
+  <Modalidades locale={locale} modalidades={modalidades} />
+  <Legion legion={legion} />
+  <Horarios locale={locale} horarios={horarios} />
   <Planes locale={locale} planes={planes} ctaText={hero.cta} whatsappUrl={whatsappUrl} />
+  {preguntas && <Preguntas preguntas={preguntas} />}
+  <Cierre locale={locale} cierre={cierre} dorsal={dorsal} marca={marca} whatsappUrl={whatsappUrl} />
 </Base>

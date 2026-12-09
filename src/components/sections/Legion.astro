@@ -1,0 +1,97 @@
+---
+// The community: an asymmetric wall of real photos that fills in like a formation taking its place.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ArrowRight } from 'lucide-react';
+
+interface Props {
+  legion: CollectionEntry<'pages'>['data']['legion'];
+  nosotrosHref?: string;
+}
+
+const { legion, nosotrosHref } = Astro.props;
+
+// Cycles a fixed formation so any number of photos (1-8) keeps the wall uneven but balanced.
+const formation = [
+  'col-span-2 row-span-2 lg:col-span-7 lg:row-span-2',
+  'lg:col-span-5',
+  'lg:col-span-5',
+  'lg:col-span-4',
+  'lg:col-span-4',
+  'col-span-2 lg:col-span-4',
+  'lg:col-span-6',
+  'lg:col-span-6',
+];
+---
+
+<section id="legion" class="scroll-mt-16 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:pl-20">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12">
+      <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{legion.titulo}</h2>
+      <div>
+        {legion.texto && <p class="max-w-[52ch] text-lg text-muted-foreground">{legion.texto}</p>}
+        {
+          legion.enlace && nosotrosHref && (
+            <a
+              href={nosotrosHref}
+              class="mt-6 inline-flex min-h-11 items-center gap-2 font-heading text-xl font-extrabold text-primary uppercase underline decoration-2 underline-offset-[0.25em] hover:decoration-tape/60"
+            >
+              {legion.enlace}
+              <ArrowRight aria-hidden="true" class="size-5" />
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      legion.datos && legion.datos.length > 0 && (
+        <dl class="mt-12 grid grid-cols-2 border-t border-border sm:grid-cols-4">
+          {legion.datos.map((dato) => (
+            <div class="flex flex-col border-b border-border py-5 pr-4">
+              <dt class="text-sm text-muted-foreground">{dato.texto}</dt>
+              <dd class="tabular order-first font-heading text-4xl font-black text-primary">{dato.valor}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    <ul class="mt-14 grid auto-rows-[11rem] grid-cols-2 gap-2 sm:auto-rows-[14rem] lg:grid-cols-12 lg:gap-3" data-legion-wall>
+      {
+        legion.fotos.map((item, index) => (
+          <li class:list={['overflow-hidden rounded-md', formation[index % formation.length]]} data-legion-photo>
+            <Image
+              src={item.foto}
+              alt={item.foto_alt}
+              widths={[400, 700, 1100]}
+              sizes={index === 0 ? '(min-width: 1024px) 40rem, 100vw' : '(min-width: 1024px) 24rem, 50vw'}
+              class="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  :global(.motion-ok) [data-legion-wall]:not([data-revealed]) [data-legion-photo] {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { stagger } from 'motion';
+  import { easeOutExpo, onReveal } from '@/lib/reveal';
+
+  // Each photo steps into formation from below, one after another.
+  onReveal('#legion [data-legion-wall]', (wall) => {
+    animate(
+      wall.querySelectorAll('[data-legion-photo]'),
+      { opacity: [0, 1], transform: ['translateY(48px)', 'none'], clipPath: ['inset(30% 0 0 0)', 'inset(0% 0 0 0)'] },
+      { duration: 0.9, delay: stagger(0.08), ease: easeOutExpo },
+    );
+  }, 0.15);
+</script>

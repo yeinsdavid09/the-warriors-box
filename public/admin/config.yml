@@ -127,21 +127,147 @@ collections:
               - { name: descripcion, label: Descripción en Google, widget: text, i18n: true, required: false, maxlength: 160, hint: "Si la dejas vacía, se usa la descripción corta del negocio." }
               - { name: imagen, label: Imagen para compartir, widget: image, i18n: duplicate, required: false, hint: "Si la dejas vacía, se usa la imagen de la información general." }
           - name: hero
-            label: Portada
+            label: Portada (el dorsal)
             widget: object
             i18n: true
             fields:
-              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 60, hint: "Máximo 60 caracteres" }
-              - { name: subtitulo, label: Subtítulo, widget: text, i18n: true, required: false }
-              - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30, hint: "Máximo 30 caracteres" }
-              - { name: fondo, label: Imagen de fondo, widget: image, i18n: duplicate, hint: "Horizontal, mínimo 1600 px de ancho y máximo 5 MB" }
-              - { name: fondo_alt, label: Descripción de la imagen, widget: string, i18n: true, hint: "Describe la foto para personas que no pueden verla." }
-          - name: planes
-            label: Planes
-            widget: list
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 60, hint: 'Una frase corta. Máximo 60 caracteres.' }
+              - { name: subtitulo, label: Subtítulo, widget: text, i18n: true, required: false, maxlength: 200 }
+              - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30, hint: 'Máximo 30 caracteres. Ejemplo: Pide tu clase de cortesía' }
+              - { name: fondo, label: Foto de fondo, widget: image, i18n: duplicate, hint: 'Una foto grupal horizontal o vertical, mínimo 1600 px y máximo 5 MB.' }
+              - { name: fondo_alt, label: Descripción de la foto, widget: string, i18n: true, hint: 'Describe la foto para personas que no pueden verla.' }
+              - { name: dorsal_etiqueta, label: Texto superior del dorsal, widget: string, i18n: true, maxlength: 16, hint: 'Ejemplo: RECLUTA' }
+              - { name: dorsal_numero, label: Número del dorsal, widget: string, i18n: duplicate, maxlength: 6, hint: 'El número grande. Ejemplo: 001' }
+              - { name: dorsal_nota, label: Nota del dorsal, widget: string, i18n: true, required: false, maxlength: 60 }
+          - name: recluta
+            label: Todo guerrero empezó como recluta
+            widget: object
             i18n: true
             fields:
-              - { name: nombre, label: Nombre, widget: string, i18n: true }
-              - { name: precio, label: Precio, widget: number, i18n: duplicate, value_type: int, min: 0, hint: "Solo números, sin puntos ni signo $" }
-              - { name: destacado, label: ¿Destacado?, widget: boolean, i18n: duplicate, default: false }
-              - { name: beneficios, label: Beneficios, widget: list, i18n: true }
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: cambios
+                label: Lo que piensas antes y lo que pasa en el box
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: antes, label: Lo que piensas, widget: string, i18n: true, maxlength: 80, hint: 'Ejemplo: Nunca he hecho CrossFit' }
+                  - { name: despues, label: Lo que pasa en el box, widget: text, i18n: true, maxlength: 200 }
+          - name: modalidades
+            label: Qué es CrossFit y qué es funcional
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: items
+                label: Modalidades
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, i18n: true, maxlength: 30 }
+                  - { name: resumen, label: En qué consiste, widget: text, i18n: true, maxlength: 220 }
+                  - { name: pasos, label: Cómo es una clase (pasos), widget: list, i18n: true, min: 1, max: 5, hint: 'Entre 1 y 5 pasos, en orden.' }
+                  - { name: para_quien, label: Para quién es, widget: string, i18n: true, required: false, maxlength: 160 }
+                  - { name: foto, label: Foto, widget: image, i18n: duplicate }
+                  - { name: foto_alt, label: Descripción de la foto, widget: string, i18n: true }
+          - name: legion
+            label: La legión (comunidad)
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 400 }
+              - name: fotos
+                label: Fotos
+                widget: list
+                i18n: true
+                min: 1
+                max: 8
+                fields:
+                  - { name: foto, label: Foto, widget: image, i18n: duplicate }
+                  - { name: foto_alt, label: Descripción de la foto, widget: string, i18n: true }
+              - name: datos
+                label: Datos destacados
+                widget: list
+                i18n: true
+                required: false
+                max: 4
+                fields:
+                  - { name: valor, label: Valor, widget: string, i18n: true, maxlength: 12, hint: 'Corto. Ejemplo: 5 años' }
+                  - { name: texto, label: Texto, widget: string, i18n: true, maxlength: 60 }
+              - { name: enlace, label: Texto del enlace a Nosotros, widget: string, i18n: true, required: false, maxlength: 40 }
+          - name: horarios
+            label: Horarios (heats)
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 200 }
+              - name: bloques
+                label: Días
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: dias, label: Días, widget: string, i18n: true, maxlength: 30, hint: 'Ejemplo: Lunes a viernes' }
+                  - name: clases
+                    label: Clases
+                    widget: list
+                    i18n: true
+                    min: 1
+                    fields:
+                      - { name: hora, label: Hora, widget: string, i18n: true, maxlength: 30, hint: 'Ejemplo: 5:00 a. m.' }
+                      - { name: nota, label: Nota, widget: string, i18n: true, required: false, maxlength: 40, hint: 'Ejemplo: Última clase' }
+                  - { name: nota, label: Nota del día, widget: string, i18n: true, required: false, maxlength: 140 }
+              - { name: cerrado, label: Días sin servicio, widget: string, i18n: true, required: false, maxlength: 60, hint: 'Ejemplo: Domingos no tenemos servicio' }
+          - name: planes
+            label: Planes
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 200 }
+              - name: cortesia
+                label: Clase de cortesía
+                widget: object
+                i18n: true
+                fields:
+                  - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 40 }
+                  - { name: texto, label: Texto, widget: text, i18n: true, maxlength: 160 }
+              - name: items
+                label: Planes (el orden de la lista es el orden en la página)
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, i18n: true, maxlength: 30 }
+                  - { name: precio, label: Precio, widget: number, i18n: duplicate, value_type: int, min: 0, hint: 'Solo números, sin puntos ni signo $. Ejemplo: 150000' }
+                  - { name: unidad, label: Por, widget: string, i18n: true, required: false, maxlength: 20, hint: 'Ejemplo: al mes, por clase' }
+                  - { name: condicion, label: Condición, widget: string, i18n: true, required: false, maxlength: 60, hint: 'Ejemplo: Hasta 22 años' }
+                  - { name: destacado, label: ¿Mostrar en grande?, widget: boolean, i18n: duplicate, default: false, hint: 'Los planes destacados se muestran primero y más grandes.' }
+          - name: preguntas
+            label: Preguntas frecuentes
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - name: items
+                label: Preguntas
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: pregunta, label: Pregunta, widget: string, i18n: true, maxlength: 100 }
+                  - { name: respuesta, label: Respuesta, widget: text, i18n: true, maxlength: 400 }
+          - name: cierre
+            label: Cierre (llamado final)
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 200 }
+              - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30 }

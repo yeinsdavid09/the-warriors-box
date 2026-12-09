@@ -1,0 +1,81 @@
+---
+// Schedule as a competition heat sheet: one ruled row per day, each class a numbered heat.
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  horarios: CollectionEntry<'pages'>['data']['horarios'];
+}
+
+const { locale, horarios } = Astro.props;
+const ui = useTranslations(locale);
+---
+
+<section id="horarios" class="scroll-mt-16 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:pl-20">
+    <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{horarios.titulo}</h2>
+    {horarios.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{horarios.texto}</p>}
+
+    <div class="lane-tape mt-14" aria-hidden="true"></div>
+    <div class="divide-y divide-border border-b border-border">
+      {
+        horarios.bloques.map((bloque) => (
+          <div class="grid gap-5 py-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10" data-heat-day>
+            <div>
+              <h3 class="font-heading text-3xl font-black uppercase sm:text-4xl">{bloque.dias}</h3>
+              {bloque.nota && <p class="mt-2 max-w-[30ch] text-sm text-muted-foreground">{bloque.nota}</p>}
+            </div>
+            <ol class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
+              {bloque.clases.map((clase, index) => (
+                <li
+                  class:list={[
+                    'flex min-h-20 flex-col justify-between rounded-md border px-3 py-2.5',
+                    clase.nota ? 'border-tape/60 bg-tape/10' : 'border-border bg-card',
+                  ]}
+                  data-heat
+                >
+                  <span class="tabular font-heading text-xs font-bold tracking-wide text-muted-foreground uppercase">
+                    {ui.heat} {index + 1}
+                  </span>
+                  <span class="tabular font-heading text-xl leading-tight font-extrabold">{clase.hora}</span>
+                  {clase.nota && <span class="text-xs font-medium text-tape">{clase.nota}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+      {
+        horarios.cerrado && (
+          <p class="flex items-center gap-3 py-6 font-heading text-2xl font-extrabold text-muted-foreground uppercase">
+            <span class="rounded-sm bg-blood px-2 py-0.5 text-sm text-blood-foreground">{ui.closedLabel}</span>
+            {horarios.cerrado}
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  :global(.motion-ok) [data-heat-day]:not([data-revealed]) [data-heat] {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { stagger } from 'motion';
+  import { easeOutExpo, onReveal } from '@/lib/reveal';
+
+  // Heats are called to the floor in order, like a split-flap board flipping.
+  onReveal('#horarios [data-heat-day]', (day) => {
+    animate(
+      day.querySelectorAll('[data-heat]'),
+      { opacity: [0, 1], transform: ['perspective(400px) rotateX(-75deg)', 'none'] },
+      { duration: 0.6, delay: stagger(0.05), ease: easeOutExpo },
+    );
+  }, 0.3);
+</script>

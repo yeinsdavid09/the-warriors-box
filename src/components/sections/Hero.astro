@@ -1,59 +1,88 @@
 ---
+// First viewport: the legion's photo, the headline, and the recruit bib whose stub is the CTA.
+// Lane numbers on the left edge frame the page as a competition heat sheet.
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import { MessageCircle } from 'lucide-react';
-import { buttonVariants } from '@/components/ui/button';
+import type { CollectionEntry } from 'astro:content';
+import Bib from './Bib.astro';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
 
 interface Props {
-  titulo: string;
-  subtitulo?: string;
-  cta: string;
+  locale: Locale;
+  hero: CollectionEntry<'pages'>['data']['hero'];
+  marca: string;
   whatsappUrl: string;
-  fondo: ImageMetadata;
-  fondoAlt: string;
 }
 
-const { titulo, subtitulo, cta, whatsappUrl, fondo, fondoAlt } = Astro.props;
+const { locale, hero, marca, whatsappUrl } = Astro.props;
+const ui = useTranslations(locale);
+const lanes = [1, 2, 3, 4, 5, 6, 7, 8];
 ---
 
-<section id="inicio" class="relative isolate flex min-h-[85svh] items-end overflow-hidden text-white">
+<section id="inicio" class="relative isolate flex min-h-[100svh] items-end overflow-hidden pt-24 pb-12 sm:pb-16">
   <Image
-    src={fondo}
-    alt={fondoAlt}
+    src={hero.fondo}
+    alt={hero.fondo_alt}
     widths={[640, 1024, 1600]}
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
-    class="absolute inset-0 -z-10 h-full w-full object-cover"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_30%]"
+    data-hero-photo
   />
-  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/20"></div>
-  <div class="mx-auto w-full max-w-6xl px-6 pt-24 pb-16" data-hero-content>
-    <h1 class="font-heading text-4xl font-bold tracking-tight text-balance sm:text-6xl">{titulo}</h1>
-    {subtitulo && <p class="mt-4 max-w-xl text-lg text-white/80">{subtitulo}</p>}
-    {/*
-      shadcn's `asChild` cannot merge into Astro children (React receives pre-rendered HTML),
-      so links use `buttonVariants` directly. Static HTML, no React JS ships.
-    */}
-    <a
-      href={whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class={buttonVariants({ variant: 'secondary', size: 'lg', className: 'mt-8 h-12 px-5 text-base' })}
-    >
-      <MessageCircle aria-hidden="true" />
-      {cta}
-    </a>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-background/40 sm:via-background/70 sm:to-background/10"></div>
+
+  {/* Lane rail: decorative heat-sheet numbering down the left edge. */}
+  <ol aria-hidden="true" class="absolute inset-y-0 left-0 hidden w-12 flex-col justify-center border-r border-tape/40 lg:flex" data-lane-rail>
+    {lanes.map((lane) => (
+      <li class="tabular flex flex-1 items-center justify-center border-b border-border font-heading text-sm font-bold text-tape/80 last:border-b-0">
+        {lane}
+      </li>
+    ))}
+  </ol>
+
+  <div class="mx-auto grid w-full max-w-6xl items-end gap-10 px-6 lg:grid-cols-[1fr_auto] lg:pl-20">
+    <div data-hero-copy>
+      <h1 class="max-w-[14ch] font-heading text-[clamp(3rem,9vw,6rem)] leading-[0.9] font-black tracking-[-0.01em] text-balance uppercase">
+        {hero.titulo}
+      </h1>
+      {hero.subtitulo && <p class="mt-6 max-w-xl text-lg text-foreground/85">{hero.subtitulo}</p>}
+    </div>
+
+    <Bib
+      locale={locale}
+      etiqueta={hero.dorsal_etiqueta}
+      numero={hero.dorsal_numero}
+      nota={hero.dorsal_nota}
+      cta={hero.cta}
+      whatsappUrl={whatsappUrl}
+      marca={marca}
+      lema={ui.tagline}
+      class="justify-self-start lg:-rotate-2"
+    />
   </div>
 </section>
 
 <script>
   import { animate } from 'motion/mini';
   import { stagger } from 'motion';
+  import { easeOutExpo, prefersReducedMotion } from '@/lib/reveal';
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const items = document.querySelectorAll('[data-hero-content] > *');
+  // The one authored entrance: the bib is pinned on, then its number is printed.
+  if (!prefersReducedMotion()) {
+    const bib = document.querySelector<HTMLElement>('#inicio [data-bib]');
+    const number = bib?.querySelector('[data-bib-number]');
+    const copy = document.querySelectorAll('[data-hero-copy] > *');
+    const lanes = document.querySelectorAll('[data-lane-rail] li');
 
-  if (!reduceMotion && items.length > 0) {
-    animate(items, { opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 0.6, delay: stagger(0.1), ease: 'easeOut' });
+    animate(copy, { opacity: [0, 1], transform: ['translateY(32px)', 'none'] }, { duration: 0.9, delay: stagger(0.12), ease: easeOutExpo });
+    animate(lanes, { opacity: [0, 1], transform: ['translateX(-12px)', 'none'] }, { duration: 0.6, delay: stagger(0.05, { startDelay: 0.2 }), ease: easeOutExpo });
+    if (bib) {
+      const rest = getComputedStyle(bib).rotate === 'none' ? '0deg' : getComputedStyle(bib).rotate;
+      animate(bib, { opacity: [0, 1], transform: ['translateY(-60px)', 'none'], rotate: ['-14deg', rest] }, { duration: 1.1, delay: 0.35, ease: easeOutExpo });
+    }
+    if (number) {
+      animate(number, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }, { duration: 0.7, delay: 0.95, ease: easeOutExpo });
+    }
   }
 </script>

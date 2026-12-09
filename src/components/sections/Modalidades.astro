@@ -1,0 +1,84 @@
+---
+// What CrossFit and functional training are, explained as the order of a real class.
+// The steps are numbered because the sequence is the information.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  modalidades: CollectionEntry<'pages'>['data']['modalidades'];
+}
+
+const { locale, modalidades } = Astro.props;
+const ui = useTranslations(locale);
+---
+
+<section id="modalidades" class="scroll-mt-16 bg-muted py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:pl-20">
+    <h2 class="max-w-[18ch] font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{modalidades.titulo}</h2>
+    {modalidades.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{modalidades.texto}</p>}
+
+    <div class="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-12">
+      {
+        modalidades.items.map((item, index) => (
+          <article class="flex flex-col" data-modality>
+            <div class="relative overflow-hidden rounded-md">
+              <Image
+                src={item.foto}
+                alt={item.foto_alt}
+                widths={[480, 800, 1100]}
+                sizes="(min-width: 1024px) 34rem, 100vw"
+                class="aspect-[4/3] w-full object-cover"
+                data-modality-photo
+              />
+              <p
+                aria-hidden="true"
+                class="tabular absolute top-0 left-0 rounded-br-md bg-background px-4 py-2 font-heading text-sm font-bold tracking-wide text-tape uppercase"
+              >
+                {ui.lane} {index + 1}
+              </p>
+            </div>
+
+            <h3 class="mt-8 font-heading text-6xl leading-none font-black text-primary uppercase sm:text-7xl">{item.nombre}</h3>
+            <p class="mt-4 max-w-[58ch] text-lg">{item.resumen}</p>
+
+            <ol class="mt-8 border-t border-border">
+              {item.pasos.map((paso, step) => (
+                <li class="flex items-baseline gap-5 border-b border-border py-3">
+                  <span class="tabular w-8 shrink-0 font-heading text-2xl font-black text-tape">{step + 1}</span>
+                  <span class="text-base">{paso}</span>
+                </li>
+              ))}
+            </ol>
+
+            {item.para_quien && <p class="mt-6 font-medium text-foreground/85">{item.para_quien}</p>}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  :global(.motion-ok) [data-modality]:not([data-revealed]) [data-modality-photo] {
+    clip-path: inset(0 0 100% 0);
+  }
+  :global(.motion-ok) [data-modality]:not([data-revealed]) ol li {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { stagger } from 'motion';
+  import { easeOutExpo, onReveal } from '@/lib/reveal';
+
+  // The photo is uncovered top to bottom, then the class steps are called out in order.
+  onReveal('#modalidades [data-modality]', (card) => {
+    const photo = card.querySelector('[data-modality-photo]');
+    if (photo) animate(photo, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] }, { duration: 1, ease: easeOutExpo });
+    animate(card.querySelectorAll('ol li'), { opacity: [0, 1], transform: ['translateX(-16px)', 'none'] }, { duration: 0.6, delay: stagger(0.09, { startDelay: 0.4 }), ease: easeOutExpo });
+  }, 0.2);
+</script>

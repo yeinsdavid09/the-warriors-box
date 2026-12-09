@@ -1,0 +1,38 @@
+---
+// Closing call: the bib comes back, so the last thing on the page is the same entry ticket.
+import type { CollectionEntry } from 'astro:content';
+import Bib from './Bib.astro';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  cierre: CollectionEntry<'pages'>['data']['cierre'];
+  dorsal: { etiqueta: string; numero: string; nota?: string };
+  marca: string;
+  whatsappUrl: string;
+}
+
+const { locale, cierre, dorsal, marca, whatsappUrl } = Astro.props;
+const ui = useTranslations(locale);
+---
+
+<section id="unete" class="scroll-mt-16 overflow-hidden border-t border-border py-24 sm:py-32">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:pl-20">
+    <div>
+      <h2 class="max-w-[14ch] font-heading text-[clamp(3rem,8vw,6rem)] leading-[0.9] font-black text-balance uppercase">{cierre.titulo}</h2>
+      {cierre.texto && <p class="mt-6 max-w-[48ch] text-lg text-muted-foreground">{cierre.texto}</p>}
+    </div>
+    <Bib
+      locale={locale}
+      etiqueta={dorsal.etiqueta}
+      numero={dorsal.numero}
+      nota={dorsal.nota}
+      cta={cierre.cta}
+      whatsappUrl={whatsappUrl}
+      marca={marca}
+      lema={ui.tagline}
+      class="justify-self-start lg:rotate-2"
+    />
+  </div>
+</section>

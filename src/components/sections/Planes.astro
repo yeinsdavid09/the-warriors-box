@@ -1,0 +1,93 @@
+---
+// Plans as entry categories: the free trial class first as an entry ticket, the main plans
+// large, and the rest as a ruled results table. Prices come from the CMS.
+import type { CollectionEntry } from 'astro:content';
+import { MessageCircle } from 'lucide-react';
+import { siteConfig } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  planes: CollectionEntry<'pages'>['data']['planes'];
+  ctaText: string;
+  whatsappUrl: string;
+}
+
+const { locale, planes, ctaText, whatsappUrl } = Astro.props;
+const ui = useTranslations(locale);
+const price = new Intl.NumberFormat(`${locale}-${siteConfig.region}`, {
+  style: 'currency',
+  currency: siteConfig.currency,
+  maximumFractionDigits: 0,
+});
+const featured = planes.items.filter((plan) => plan.destacado);
+const others = planes.items.filter((plan) => !plan.destacado);
+---
+
+<section id="planes" class="scroll-mt-16 bg-muted py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:pl-20">
+    <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{planes.titulo}</h2>
+    {planes.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{planes.texto}</p>}
+
+    {/* Entry ticket: the trial class is the first step of the funnel, so it leads the prices. */}
+    <div class="mt-14 grid overflow-hidden rounded-md bg-bib text-bib-foreground md:grid-cols-[minmax(0,1fr)_auto]">
+      <div class="p-7 sm:p-9">
+        <p class="font-heading text-4xl leading-none font-black uppercase sm:text-5xl">{planes.cortesia.titulo}</p>
+        <p class="mt-4 max-w-[48ch] text-lg text-bib-foreground/80">{planes.cortesia.texto}</p>
+      </div>
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-16 items-center justify-center gap-3 border-t-2 border-dashed border-bib-foreground/35 bg-primary px-8 py-5 font-heading text-xl font-extrabold tracking-wide text-primary-foreground uppercase transition-colors hover:bg-primary/90 md:border-t-0 md:border-l-2"
+      >
+        <MessageCircle aria-hidden="true" class="size-6" />
+        {ctaText}
+        <span class="sr-only">{ui.opensInNewTab}</span>
+      </a>
+    </div>
+
+    {
+      featured.length > 0 && (
+        <>
+          <h3 class="sr-only">{ui.plansFeatured}</h3>
+          <ul class="mt-10 grid gap-4 md:grid-cols-2">
+            {featured.map((plan) => (
+              <li class="flex flex-col justify-between gap-8 rounded-md border border-tape/50 bg-background p-7 sm:p-9" data-plan>
+                <div>
+                  <p class="font-heading text-5xl leading-none font-black text-primary uppercase sm:text-6xl">{plan.nombre}</p>
+                  {plan.condicion && <p class="mt-3 text-muted-foreground">{plan.condicion}</p>}
+                </div>
+                <p class="flex flex-wrap items-baseline gap-x-3">
+                  <span class="tabular font-heading text-6xl leading-none font-black">{price.format(plan.precio)}</span>
+                  {plan.unidad && <span class="text-lg text-muted-foreground">{plan.unidad}</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    {
+      others.length > 0 && (
+        <>
+          <h3 class="mt-14 font-heading text-2xl font-extrabold text-muted-foreground uppercase">{ui.plansOther}</h3>
+          <ul class="mt-4 border-t border-border">
+            {others.map((plan) => (
+              <li class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 border-b border-border py-5 sm:grid-cols-[14rem_minmax(0,1fr)_auto]" data-plan>
+                <p class="font-heading text-3xl leading-none font-black uppercase">{plan.nombre}</p>
+                <p class="col-start-1 row-start-2 text-muted-foreground sm:col-start-auto sm:row-start-auto">{plan.condicion}</p>
+                <p class="col-start-2 row-span-2 row-start-1 text-right sm:col-start-auto sm:row-span-1 sm:row-start-auto">
+                  <span class="tabular block font-heading text-3xl leading-none font-black">{price.format(plan.precio)}</span>
+                  {plan.unidad && <span class="text-sm text-muted-foreground">{plan.unidad}</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </div>
+</section>

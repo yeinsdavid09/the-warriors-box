@@ -19,6 +19,13 @@ const es = {
   notFoundTitle: 'Página no encontrada',
   notFoundBody: 'La página que buscas no existe o cambió de dirección.',
   backHome: 'Volver al inicio',
+  bibNumber: 'Dorsal número',
+  lane: 'Carril',
+  heat: 'Heat',
+  tagline: 'Go to the next level',
+  closedLabel: 'Cerrado',
+  plansFeatured: 'Planes principales',
+  plansOther: 'Otros planes',
 };
 
 type Dictionary = Record<keyof typeof es, string>;
@@ -40,6 +47,13 @@ const en: Dictionary = {
   notFoundTitle: 'Page not found',
   notFoundBody: 'The page you are looking for does not exist or has moved.',
   backHome: 'Back to home',
+  bibNumber: 'Bib number',
+  lane: 'Lane',
+  heat: 'Heat',
+  tagline: 'Go to the next level',
+  closedLabel: 'Closed',
+  plansFeatured: 'Main plans',
+  plansOther: 'Other plans',
 };
 
 // `en` stays available so English can come back by re-adding the locale (D-015).
