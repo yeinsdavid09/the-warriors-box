@@ -59,7 +59,18 @@ const networkNames: Record<string, string> = {
           settings.direccion && (
             <li class="flex items-start gap-2 py-3">
               <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              <span>{settings.direccion}</span>
+              {settings.mapa_url ? (
+                <a href={settings.mapa_url} target="_blank" rel="noopener noreferrer" class="underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-primary">
+                  <span class="block">{settings.direccion}</span>
+                  {settings.direccion_referencia && <span class="block">{settings.direccion_referencia}</span>}
+                  <span class="sr-only">{ui.opensInNewTab}</span>
+                </a>
+              ) : (
+                <span>
+                  <span class="block">{settings.direccion}</span>
+                  {settings.direccion_referencia && <span class="block">{settings.direccion_referencia}</span>}
+                </span>
+              )}
             </li>
           )
         }

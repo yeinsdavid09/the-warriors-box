@@ -20,6 +20,8 @@ const settings = defineCollection({
       whatsapp_mensaje: z.string().optional(),
       email: z.email().optional(),
       direccion: z.string().optional(),
+      direccion_referencia: z.string().max(80).optional(),
+      mapa_url: z.url({ protocol: /^https$/ }).optional(),
       horarios: z
         .array(
           z.strictObject({

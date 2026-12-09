@@ -59,6 +59,8 @@ collections:
             hint: "Texto que aparece escrito cuando el visitante abre el chat. Ejemplo: Hola, quiero más información"
           - { name: email, label: Correo, widget: string, i18n: duplicate, required: false, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Escribe un correo válido"] }
           - { name: direccion, label: Dirección, widget: string, i18n: duplicate, required: false }
+          - { name: direccion_referencia, label: "Referencia para llegar", widget: string, i18n: duplicate, required: false, maxlength: 80, hint: "Aparece debajo de la dirección. Ejemplo: Al lado del Dollarcity de la 1ra, Cali, Valle" }
+          - { name: mapa_url, label: "Enlace de Google Maps", widget: string, i18n: duplicate, required: false, pattern: ["^https://", "Pega el enlace completo, empieza por https://"], hint: "En Google Maps: Compartir → Copiar vínculo" }
           - name: horarios
             label: Horarios
             widget: list

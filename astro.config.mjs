@@ -11,7 +11,7 @@ import { locales, defaultLocale } from './src/i18n/config.ts';
 export default defineConfig({
   // Set per client to the production domain, e.g. 'https://marcaejemplo.com'.
   // Required for canonical URLs, hreflang links, og:image and the sitemap.
-  // site: 'https://example.com',
+  site: 'https://the-warriors-box.yeinsdavid09.workers.dev',
   output: 'static',
 
   // Self-hosted at build time. Display: condensed bib numerals; body: Archivo (D-017).

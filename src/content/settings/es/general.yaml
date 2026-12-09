@@ -1,9 +1,11 @@
 nombre: The Warriors Box
 descripcion: Box de CrossFit y entrenamiento funcional en Cali. Coaches que te acompañan desde tu primera clase. Go to the next level.
 logo: ../../../assets/uploads/logo-warriors-box.png
-whatsapp: "+573046846659"
+whatsapp: "+573127974802"
 whatsapp_mensaje: Hola, quiero agendar mi clase de cortesía en The Warriors Box
-direccion: "Carrera 1 # 62-00, al lado del Dollarcity de La Primera, Cali"
+direccion: "Carrera 1 # 62-00"
+direccion_referencia: Al lado del Dollarcity de la 1ra, Cali, Valle
+mapa_url: https://maps.app.goo.gl/SrmtKpmM6Wm2ComB7
 horarios:
   - dias: Lunes a viernes
     horas: 5:00 – 10:00 a. m. y 4:00 – 9:00 p. m.

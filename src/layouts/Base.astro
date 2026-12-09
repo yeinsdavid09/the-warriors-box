@@ -58,6 +58,7 @@ const jsonLd = {
   telephone: settings.whatsapp,
   email: settings.email,
   address: settings.direccion ? { '@type': 'PostalAddress', streetAddress: settings.direccion, ...siteConfig.address } : undefined,
+  hasMap: settings.mapa_url,
   sameAs: settings.redes?.map((red) => red.url),
 };
 // Escape "<" so content can never close the script tag.
