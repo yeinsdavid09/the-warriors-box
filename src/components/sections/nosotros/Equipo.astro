@@ -1,0 +1,77 @@
+---
+// The coaches as a start list. A coach without a photo shows a large initial in the brand
+// colors, so the roster still reads as finished until the real photo arrives.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  equipo: CollectionEntry<'about'>['data']['equipo'];
+}
+
+const { locale, equipo } = Astro.props;
+const ui = useTranslations(locale);
+---
+
+<section id="equipo" class="scroll-mt-16 bg-muted py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:pl-20">
+    <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{equipo.titulo}</h2>
+    {equipo.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{equipo.texto}</p>}
+
+    <ul class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3" data-roster>
+      {
+        equipo.coaches.map((coach, index) => (
+          <li class="flex flex-col" data-coach>
+            <div class="relative overflow-hidden rounded-md">
+              {coach.foto ? (
+                <Image
+                  src={coach.foto}
+                  alt={coach.foto_alt ?? coach.nombre}
+                  widths={[360, 560, 800]}
+                  sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
+                  class="aspect-[4/5] w-full object-cover object-top"
+                />
+              ) : (
+                <div aria-hidden="true" class="flex aspect-[4/5] w-full items-center justify-center bg-background">
+                  <span class="font-heading text-[12rem] leading-none font-black text-primary">{coach.nombre.charAt(0)}</span>
+                </div>
+              )}
+              <p
+                aria-hidden="true"
+                class="tabular absolute top-0 left-0 rounded-br-md bg-background px-4 py-2 font-heading text-sm font-bold tracking-wide text-tape uppercase"
+              >
+                {ui.lane} {index + 1}
+              </p>
+            </div>
+            <h3 class="mt-6 font-heading text-5xl leading-none font-black uppercase">{coach.nombre}</h3>
+            <p class="mt-2 font-heading text-xl font-bold text-primary uppercase">{coach.rol}</p>
+            {coach.bio && <p class="mt-4 max-w-[46ch] text-muted-foreground">{coach.bio}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  :global(.motion-ok) [data-roster]:not([data-revealed]) [data-coach] {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { stagger } from 'motion';
+  import { easeOutExpo, onReveal } from '@/lib/reveal';
+
+  // Coaches step up to the start line one by one.
+  onReveal('#equipo [data-roster]', (roster) => {
+    animate(
+      roster.querySelectorAll('[data-coach]'),
+      { opacity: [0, 1], transform: ['translateY(40px)', 'none'], clipPath: ['inset(20% 0 0 0)', 'inset(0% 0 0 0)'] },
+      { duration: 0.9, delay: stagger(0.12), ease: easeOutExpo },
+    );
+  }, 0.15);
+</script>

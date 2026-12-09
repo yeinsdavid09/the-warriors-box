@@ -1,0 +1,50 @@
+---
+// Competition: the box's track record, shown with real event photos.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  competencia: NonNullable<CollectionEntry<'about'>['data']['competencia']>;
+}
+
+const { competencia } = Astro.props;
+---
+
+<section id="competencia" class="scroll-mt-16 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:pl-20">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12">
+      <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{competencia.titulo}</h2>
+      {competencia.texto && <p class="max-w-[52ch] text-lg text-muted-foreground">{competencia.texto}</p>}
+    </div>
+    <div class="lane-tape mt-12" aria-hidden="true"></div>
+    <ul class="mt-3 grid gap-3 sm:grid-cols-3" data-podium>
+      {
+        competencia.fotos.map((item) => (
+          <li class="overflow-hidden rounded-md" data-podium-photo>
+            <Image src={item.foto} alt={item.foto_alt} widths={[400, 700]} sizes="(min-width: 640px) 33vw, 100vw" class="aspect-[4/5] w-full object-cover" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  :global(.motion-ok) [data-podium]:not([data-revealed]) [data-podium-photo] {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { stagger } from 'motion';
+  import { easeOutExpo, onReveal } from '@/lib/reveal';
+
+  onReveal('#competencia [data-podium]', (podium) => {
+    animate(
+      podium.querySelectorAll('[data-podium-photo]'),
+      { opacity: [0, 1], transform: ['translateY(48px)', 'none'] },
+      { duration: 0.9, delay: stagger(0.1), ease: easeOutExpo },
+    );
+  }, 0.2);
+</script>

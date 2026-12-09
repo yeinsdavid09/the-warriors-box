@@ -1,0 +1,41 @@
+---
+// About page: values, coaches and competition, ending in the same bib CTA as the home page (D-016).
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Cabecera from '@/components/sections/nosotros/Cabecera.astro';
+import Valores from '@/components/sections/nosotros/Valores.astro';
+import Equipo from '@/components/sections/nosotros/Equipo.astro';
+import Competencia from '@/components/sections/nosotros/Competencia.astro';
+import Cierre from '@/components/sections/Cierre.astro';
+import { locales, localeSegment, type Locale } from '@/i18n/config';
+import { whatsappLink } from '@/lib/whatsapp';
+
+export const getStaticPaths = (() =>
+  locales.map((locale) => ({
+    params: { locale: localeSegment(locale) },
+    props: { locale },
+  }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+
+const settings = await getEntry('settings', `${locale}/general`);
+const home = await getEntry('pages', `${locale}/home`);
+const about = await getEntry('about', `${locale}/nosotros`);
+if (!settings || !home || !about) {
+  throw new Error(`Missing content for locale "${locale}": settings general, pages home or pages nosotros`);
+}
+
+const { seo, cabecera, valores, equipo, competencia, cierre } = about.data;
+const { hero } = home.data;
+const whatsappUrl = whatsappLink(settings.data.whatsapp, settings.data.whatsapp_mensaje);
+const dorsal = { etiqueta: hero.dorsal_etiqueta, numero: hero.dorsal_numero, nota: hero.dorsal_nota };
+---
+
+<Base locale={locale} title={seo?.titulo ?? cabecera.titulo} description={seo?.descripcion ?? cabecera.texto} image={seo?.imagen}>
+  <Cabecera cabecera={cabecera} />
+  <Valores valores={valores} />
+  <Equipo locale={locale} equipo={equipo} />
+  {competencia && <Competencia competencia={competencia} />}
+  <Cierre locale={locale} cierre={cierre} dorsal={dorsal} marca={settings.data.nombre} whatsappUrl={whatsappUrl} />
+</Base>

@@ -271,3 +271,87 @@ collections:
               - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
               - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 200 }
               - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30 }
+
+      - name: nosotros
+        label: Nosotros
+        file: src/content/pages/{{locale}}/nosotros.yaml
+        i18n: true
+        fields:
+          - name: seo
+            label: Google y redes
+            widget: object
+            i18n: true
+            required: false
+            collapsed: true
+            fields:
+              - { name: titulo, label: Título en Google, widget: string, i18n: true, required: false, maxlength: 60 }
+              - { name: descripcion, label: Descripción en Google, widget: text, i18n: true, required: false, maxlength: 160 }
+              - { name: imagen, label: Imagen para compartir, widget: image, i18n: duplicate, required: false }
+          - name: cabecera
+            label: Cabecera
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 60 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - { name: foto, label: Foto, widget: image, i18n: duplicate, hint: 'Una foto grupal horizontal, mínimo 1600 px de ancho.' }
+              - { name: foto_alt, label: Descripción de la foto, widget: string, i18n: true }
+          - name: valores
+            label: Valores
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: items
+                label: Valores
+                widget: list
+                i18n: true
+                min: 1
+                max: 6
+                fields:
+                  - { name: nombre, label: Valor, widget: string, i18n: true, maxlength: 30 }
+                  - { name: texto, label: Qué significa en el box, widget: text, i18n: true, maxlength: 240 }
+          - name: equipo
+            label: Equipo
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: coaches
+                label: Coaches
+                widget: list
+                i18n: true
+                min: 1
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, i18n: duplicate, maxlength: 40 }
+                  - { name: rol, label: Rol, widget: string, i18n: true, maxlength: 60, hint: 'Ejemplo: Coach de CrossFit' }
+                  - { name: bio, label: Presentación, widget: text, i18n: true, required: false, maxlength: 300 }
+                  - { name: foto, label: Foto, widget: image, i18n: duplicate, required: false, hint: 'Vertical. Si no hay foto, se muestra la inicial del nombre.' }
+                  - { name: foto_alt, label: Descripción de la foto, widget: string, i18n: true, required: false, maxlength: 160, hint: 'Obligatoria si subes foto.' }
+          - name: competencia
+            label: Competimos juntos
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 300 }
+              - name: fotos
+                label: Fotos
+                widget: list
+                i18n: true
+                min: 1
+                max: 6
+                fields:
+                  - { name: foto, label: Foto, widget: image, i18n: duplicate }
+                  - { name: foto_alt, label: Descripción de la foto, widget: string, i18n: true }
+          - name: cierre
+            label: Cierre (llamado final)
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 200 }
+              - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30 }

@@ -1,0 +1,59 @@
+---
+// Values as the warrior's code: ruled rows, each name underlined with lane tape as it enters.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  valores: CollectionEntry<'about'>['data']['valores'];
+}
+
+const { valores } = Astro.props;
+---
+
+<section id="valores" class="scroll-mt-16 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:pl-20">
+    <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{valores.titulo}</h2>
+    {valores.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{valores.texto}</p>}
+
+    <dl class="mt-14 border-t border-border">
+      {
+        valores.items.map((valor) => (
+          <div class="grid gap-3 border-b border-border py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10" data-value>
+            <dt class="font-heading text-4xl leading-none font-black text-primary uppercase sm:text-5xl">
+              <span class="tape-under">{valor.nombre}</span>
+            </dt>
+            <dd class="max-w-[52ch] self-center text-lg">{valor.texto}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .tape-under {
+    padding-bottom: 0.12em;
+    background: linear-gradient(to bottom, var(--tape) 0 50%, var(--blood) 50% 100%) no-repeat 0 100% / 100% 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  :global(.motion-ok) [data-value] .tape-under {
+    transition: background-size 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  }
+  :global(.motion-ok) [data-value]:not([data-revealed]) .tape-under {
+    background-size: 0% 0.12em;
+  }
+  :global(.motion-ok) [data-value] dd {
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+  }
+  :global(.motion-ok) [data-value]:not([data-revealed]) dd {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+</style>
+
+<script>
+  import { onReveal } from '@/lib/reveal';
+
+  // The CSS transitions above do the work; revealing only flips the attribute.
+  onReveal('#valores [data-value]', () => {}, 0.5);
+</script>

@@ -13,7 +13,7 @@ import Horarios from '@/components/sections/Horarios.astro';
 import Planes from '@/components/sections/Planes.astro';
 import Preguntas from '@/components/sections/Preguntas.astro';
 import Cierre from '@/components/sections/Cierre.astro';
-import { locales, localeSegment, type Locale } from '@/i18n/config';
+import { localizePath, locales, localeSegment, type Locale } from '@/i18n/config';
 import { whatsappLink } from '@/lib/whatsapp';
 
 export const getStaticPaths = (() =>
@@ -40,7 +40,7 @@ const dorsal = { etiqueta: hero.dorsal_etiqueta, numero: hero.dorsal_numero, not
   <Hero locale={locale} hero={hero} marca={marca} whatsappUrl={whatsappUrl} />
   <Recluta recluta={recluta} />
   <Modalidades locale={locale} modalidades={modalidades} />
-  <Legion legion={legion} />
+  <Legion legion={legion} nosotrosHref={localizePath('/nosotros/', locale)} />
   <Horarios locale={locale} horarios={horarios} />
   <Planes locale={locale} planes={planes} ctaText={hero.cta} whatsappUrl={whatsappUrl} />
   {preguntas && <Preguntas preguntas={preguntas} />}

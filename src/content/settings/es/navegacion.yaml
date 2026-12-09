@@ -5,6 +5,8 @@ enlaces:
     destino: "#horarios"
   - texto: Planes
     destino: "#planes"
+  - texto: Nosotros
+    destino: /nosotros/
   - texto: Contacto
     destino: "#contacto"
 boton: Clase de cortesía

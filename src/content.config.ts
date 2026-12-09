@@ -186,4 +186,69 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { settings, navigation, pages };
+// About page: trust for visitors who check who is behind the box before writing (D-016).
+const about = defineCollection({
+  loader: glob({ pattern: '*/nosotros.yaml', base: './src/content/pages' }),
+  schema: ({ image }) =>
+    z.strictObject({
+      seo: z
+        .strictObject({
+          titulo: z.string().max(60).optional(),
+          descripcion: z.string().max(160).optional(),
+          imagen: image().optional(),
+        })
+        .optional(),
+      cabecera: z.strictObject({
+        titulo: z.string().min(1).max(60),
+        texto: z.string().max(300).optional(),
+        ...photo(image).shape,
+      }),
+      valores: z.strictObject({
+        titulo: z.string().min(1).max(70),
+        texto: z.string().max(300).optional(),
+        items: z
+          .array(
+            z.strictObject({
+              nombre: z.string().min(1).max(30),
+              texto: z.string().min(1).max(240),
+            }),
+          )
+          .min(1)
+          .max(6),
+      }),
+      equipo: z.strictObject({
+        titulo: z.string().min(1).max(70),
+        texto: z.string().max(300).optional(),
+        coaches: z
+          .array(
+            z
+              .strictObject({
+                nombre: z.string().min(1).max(40),
+                rol: z.string().min(1).max(60),
+                bio: z.string().max(300).optional(),
+                foto: image().optional(),
+                foto_alt: z.string().max(160).optional(),
+              })
+              .refine((coach) => !coach.foto || coach.foto_alt, {
+                message: 'Describe la foto del coach (foto_alt).',
+                path: ['foto_alt'],
+              }),
+          )
+          .min(1),
+      }),
+      competencia: z
+        .strictObject({
+          titulo: z.string().min(1).max(70),
+          texto: z.string().max(300).optional(),
+          fotos: z.array(photo(image)).min(1).max(6),
+        })
+        .optional(),
+      cierre: z.strictObject({
+        titulo: z.string().min(1).max(70),
+        texto: z.string().max(200).optional(),
+        cta: z.string().min(1).max(30),
+      }),
+    }),
+});
+
+export const collections = { settings, navigation, pages, about };

@@ -1,0 +1,46 @@
+seo:
+  titulo: Nosotros, la Familia Warriors
+  descripcion: Conoce a los coaches y a la comunidad de The Warriors Box, el box de CrossFit y funcional en Cali que te acompaña desde tu primera clase.
+cabecera:
+  titulo: Somos la Familia Warriors
+  texto: Un box de CrossFit y entrenamiento funcional en Cali donde los coaches te conocen por tu nombre y el grupo te espera en cada clase.
+  foto: ../../../assets/uploads/familia-warriors-1.jpg
+  foto_alt: La comunidad de The Warriors Box reunida frente al mural del guerrero
+valores:
+  titulo: El código del guerrero
+  texto: Lo que nos une dentro y fuera del box.
+  items:
+    - nombre: Familia
+      texto: Aquí nadie entrena solo. Celebramos los logros del otro y empujamos al que va atrás.
+    - nombre: Acompañamiento
+      texto: El coach está en cada clase, corrige tu técnica y ajusta el ejercicio a tu nivel.
+    - nombre: Constancia
+      texto: No buscamos el entrenamiento perfecto, buscamos que vuelvas mañana. La disciplina se construye en grupo.
+    - nombre: Siguiente nivel
+      texto: Go to the next level. Cada uno compite contra su versión de ayer, en su primera clase o en una competencia.
+equipo:
+  titulo: Tus coaches
+  texto: Ellos te reciben en tu primera clase y te acompañan en cada entrenamiento.
+  coaches:
+    - nombre: Angie
+      rol: Coach
+      bio: Te enseña la técnica desde cero y ajusta cada entrenamiento a tu nivel, para que avances sin lesionarte.
+      foto: ../../../assets/uploads/coach-angie.jpg
+      foto_alt: Angie, coach de The Warriors Box, sonriendo en el box
+    - nombre: Victor
+      rol: Coach
+      bio: Dirige las clases, corrige cada movimiento y empuja al grupo a terminar el entrenamiento juntos.
+competencia:
+  titulo: Competimos juntos
+  texto: Llevamos la bandera del box a competencias en las categorías Scaled, Intermedio y Funcional. Competir es opcional. El apoyo del equipo, no.
+  fotos:
+    - foto: ../../../assets/uploads/competencia-uniforme.jpg
+      foto_alt: Atletas de The Warriors Box con el uniforme del equipo en una competencia
+    - foto: ../../../assets/uploads/competencia-medallas.jpg
+      foto_alt: Dos atletas del box mostrando sus medallas
+    - foto: ../../../assets/uploads/competencia-equipo-1.jpg
+      foto_alt: El equipo de The Warriors Box posando en una competencia
+cierre:
+  titulo: Conócenos en persona
+  texto: Tu primera clase es de cortesía. Ven, entrena con nosotros y decide después.
+  cta: Pide tu clase de cortesía

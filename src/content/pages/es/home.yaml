@@ -62,6 +62,7 @@ legion:
       foto_alt: Atletas con la bandera de The Warriors Box en una competencia
     - foto: ../../../assets/uploads/legion-noche-grupo.jpg
       foto_alt: Grupo de la clase de la noche
+  enlace: Conoce a los coaches
 horarios:
   titulo: Escoge tu heat
   texto: Clases cada hora, en la mañana y en la tarde. Escoge la que mejor te quede.
