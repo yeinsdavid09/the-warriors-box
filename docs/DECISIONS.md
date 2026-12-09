@@ -87,3 +87,12 @@ Registro de decisiones técnicas. La más reciente va al final.
 ## D-014 · YAML: entrecomillar valores con ` #` (2026-12-09)
 - **Contexto:** en YAML, ` #` empieza un comentario. `direccion: Calle 10 # 20-30` se leía como "Calle 10".
 - **Decisión:** el contenido escrito a mano entrecomilla esos valores. Sveltia ya los entrecomilla al guardar desde el panel.
+
+## D-015 · The Warriors Box: solo español (2026-12-09)
+- **Contexto:** el público es local de Cali. Mantener el inglés duplica el contenido que el cliente edita.
+- **Decisión:** `locales = ['es']` en `src/i18n/config.ts` y `i18n.locales: [es]` en `config.yml`. Se borra el contenido `en/` (queda en el historial de git). El selector de idioma se oculta solo cuando hay un único idioma. El diccionario `en` de `src/i18n/ui.ts` se conserva.
+- **Para volver al inglés:** agregar `en` en los dos lugares y crear `src/content/*/en/*.yaml` con el contenido traducido. La infraestructura de idiomas (D-008) no cambia.
+
+## D-016 · The Warriors Box: dos páginas, inicio y Nosotros (2026-12-09)
+- **Contexto:** el PRD pedía una sola landing. El cliente quiere además una página de confianza (valores, equipo y comunidad) que no compita con el embudo.
+- **Decisión:** el inicio es el embudo de venta hacia WhatsApp; `/nosotros/` es una página aparte y el embudo enlaza a ella.

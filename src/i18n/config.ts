@@ -1,6 +1,6 @@
 // Single source of site languages for Astro. Keep in sync with `i18n.locales`
 // in public/admin/config.yml. The first locale is the default and has no URL prefix.
-export const locales = ['es', 'en'] as const;
+export const locales = ['es'] as const;
 export const defaultLocale: Locale = 'es';
 
 export type Locale = (typeof locales)[number];
@@ -8,7 +8,7 @@ export type Locale = (typeof locales)[number];
 /** Native name of each language, for the language switcher. */
 export const localeNames: Record<Locale, string> = {
   es: 'Español',
-  en: 'English',
+  // en: 'English', -- re-enable together with 'en' in locales and i18n.locales in config.yml (D-015)
 };
 
 export function isLocale(value: string | undefined): value is Locale {

@@ -22,7 +22,7 @@ output:
 # Every field sets `i18n` explicitly: `true` = translated per language,
 # `duplicate` = same value in every language, edited only in the default one.
 i18n:
-  locales: [es, en]
+  locales: [es]
   default_locale: es
 
 collections:

@@ -42,7 +42,8 @@ const en: Dictionary = {
   backHome: 'Back to home',
 };
 
-const dictionaries: Record<Locale, Dictionary> = { es, en };
+// `en` stays available so English can come back by re-adding the locale (D-015).
+const dictionaries: Record<Locale, Dictionary> & Partial<Record<string, Dictionary>> = { es, en };
 
 export function useTranslations(locale: Locale): Dictionary {
   return dictionaries[locale];
