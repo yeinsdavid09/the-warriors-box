@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -13,6 +13,26 @@ export default defineConfig({
   // Required for canonical URLs, hreflang links, og:image and the sitemap.
   // site: 'https://example.com',
   output: 'static',
+
+  // Self-hosted at build time. Display: condensed bib numerals; body: Archivo (D-017).
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Big Shoulders',
+      cssVariable: '--font-display',
+      weights: ['600 900'],
+      subsets: ['latin'],
+      fallbacks: ['Arial Narrow', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Archivo',
+      cssVariable: '--font-body',
+      weights: ['400 700'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+    },
+  ],
   integrations: [
     react(),
     sitemap({
