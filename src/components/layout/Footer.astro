@@ -2,6 +2,7 @@
 import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
 import type { CollectionEntry } from 'astro:content';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import { siteConfig } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -14,6 +15,7 @@ interface Props {
 const { locale, settings, whatsappUrl } = Astro.props;
 const ui = useTranslations(locale);
 const year = new Date().getFullYear();
+const credit: { name: string; url: string } | undefined = siteConfig.credit;
 
 const networkNames: Record<string, string> = {
   instagram: 'Instagram',
@@ -105,6 +107,22 @@ const networkNames: Record<string, string> = {
   <div class="border-t border-border">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-muted-foreground sm:flex-row">
       <p>© {year} {settings.nombre}. {ui.rights}</p>
+      {
+        credit && (
+          <p>
+            {ui.developedBy}{' '}
+            <a
+              href={credit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            >
+              {credit.name}
+              <span class="sr-only">{ui.opensInNewTab}</span>
+            </a>
+          </p>
+        )
+      }
       <LanguageSwitcher locale={locale} />
     </div>
   </div>
