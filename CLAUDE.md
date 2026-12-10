@@ -19,5 +19,5 @@ Read `docs/PRD.md` before writing code, and `docs/DECISIONS.md` before changing 
 - Record ambiguous choices in `docs/DECISIONS.md`.
 
 ## Commands
-- `npm run dev` — dev server; the panel is at `/admin/`.
+- `npm run dev` — dev server; the panel is at `/admin/index.html`, because in dev the `[...locale]` route intercepts `/admin/`. In production `/admin/` works.
 - `npm run build` — fails if content does not match the schema.
