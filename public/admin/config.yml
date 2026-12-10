@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  # base_url still points to the bare Worker: create the "the-warriors-box" tenant and use its /t/ URL (docs/DESPLIEGUE.md).
+  # This client's Additions tenant is "the-warriors-box" (docs/DESPLIEGUE.md).
   repo: yeinsdavid09/the-warriors-box
   branch: main
   # Sign-in through Sveltia CMS Additions: editors use a username and password,
@@ -11,7 +11,7 @@ backend:
   auth_type: additions
   # Per client: the tenant URL that Additions returns, https://<worker>/t/<client-id>.
   # The first site on a Worker can use the bare Worker URL. See docs/DESPLIEGUE.md.
-  base_url: https://sveltia-cms-additions.yeinsdavid09.workers.dev
+  base_url: https://sveltia-cms-additions.yeinsdavid09.workers.dev/t/the-warriors-box
 
 # Uploads land in src/ so astro:assets can optimize them.
 media_folder: src/assets/uploads

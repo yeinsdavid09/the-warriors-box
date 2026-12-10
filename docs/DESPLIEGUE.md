@@ -57,6 +57,14 @@ En **Administración → Usuarios**: crear al cliente con rol `editor` y una con
 - Flujo completo probado: editar en el panel, commit, build de Cloudflare y cambio en vivo en 1 a 2 minutos.
 - El cliente hace commits en `main`: antes de trabajar en local, siempre `git pull`.
 
+## Sitios desplegados
+
+| Sitio | Repo | Tenant | Dominio |
+|---|---|---|---|
+| The Warriors Box | `yeinsdavid09/the-warriors-box` | `the-warriors-box` → `https://sveltia-cms-additions.yeinsdavid09.workers.dev/t/the-warriors-box` | `https://the-warriors-box.yeinsdavid09.workers.dev` |
+
+El tenant se crea y el asistente se corre con el secreto de administración (pasos 2 y 5); el `base_url` del repo ya apunta al tenant.
+
 ## Pendiente
 - Si `localhost` necesita estar en los dominios permitidos para probar con login real (en local se puede usar el modo local).
 - Login por correo: es opcional. Necesita Resend o Postmark, o el plan pago de Cloudflare Email para enviar a cualquier dirección. Por ahora: usuario y contraseña.
