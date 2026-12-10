@@ -96,3 +96,8 @@ Registro de decisiones técnicas. La más reciente va al final.
 ## D-016 · The Warriors Box: dos páginas, inicio y Nosotros (2026-12-09)
 - **Contexto:** el PRD pedía una sola landing. El cliente quiere además una página de confianza (valores, equipo y comunidad) que no compita con el embudo.
 - **Decisión:** el inicio es el embudo de venta hacia WhatsApp; `/nosotros/` es una página aparte y el embudo enlaza a ella.
+
+## D-017 · `buttonVariants` resuelve conflictos de clases (2026-12-10)
+- **Contexto:** `buttonVariants` era el `cva` de shadcn, que solo concatena clases. Fuera de `<Button>` (enlaces con estilo de botón, D-012) el `className` perdía contra la variante: `h-12` contra el `h-9` de `size: 'lg'` en el menú móvil y en el 404.
+- **Decisión:** el `cva` pasa a llamarse `buttonVariantsBase` y `buttonVariants(props)` devuelve `cn(buttonVariantsBase(props))`, así las clases del que llama ganan. `<Button>` tipa sus props con `VariantProps<typeof buttonVariantsBase>`.
+- **Al actualizar shadcn:** si se regenera `button.tsx`, volver a aplicar este cambio.
