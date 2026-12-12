@@ -1,6 +1,8 @@
 ---
 // Values as the warrior's code: ruled rows, each name underlined with lane tape as it enters.
 import type { CollectionEntry } from 'astro:content';
+import { ScrollText } from 'lucide-react';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 
 interface Props {
   valores: CollectionEntry<'about'>['data']['valores'];
@@ -9,10 +11,13 @@ interface Props {
 const { valores } = Astro.props;
 ---
 
-<section id="valores" class="scroll-mt-16 py-24 sm:py-32">
+<section id="valores" aria-labelledby="valores-title" class="scroll-mt-16 py-24 sm:py-32">
   <div class="mx-auto max-w-6xl px-6 lg:pl-20">
-    <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{valores.titulo}</h2>
-    {valores.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{valores.texto}</p>}
+    <SectionHeading id="valores-title">
+      <ScrollText slot="icon" aria-hidden="true" className="size-5" />
+      {valores.titulo}
+    </SectionHeading>
+    {valores.texto && <p data-reveal class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{valores.texto}</p>}
 
     <dl class="mt-14 border-t border-border">
       {
@@ -46,7 +51,7 @@ const { valores } = Astro.props;
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
   }
   :global(.motion-ok) [data-value]:not([data-revealed]) dd {
-    opacity: 0.35;
+    opacity: 0.75;
     transform: translateY(12px);
   }
 </style>

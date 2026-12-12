@@ -1,6 +1,8 @@
 ---
 // Beginner objections, struck through one by one as they scroll in, each answered by the box.
 import type { CollectionEntry } from 'astro:content';
+import { Footprints } from 'lucide-react';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 
 interface Props {
   recluta: CollectionEntry<'pages'>['data']['recluta'];
@@ -9,10 +11,13 @@ interface Props {
 const { recluta } = Astro.props;
 ---
 
-<section id="recluta" class="scroll-mt-16 py-24 sm:py-32">
+<section id="recluta" aria-labelledby="recluta-title" class="scroll-mt-16 py-24 sm:py-32">
   <div class="mx-auto max-w-6xl px-6 lg:pl-20">
-    <h2 class="max-w-[16ch] font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{recluta.titulo}</h2>
-    {recluta.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{recluta.texto}</p>}
+    <SectionHeading id="recluta-title" class="max-w-[16ch]">
+      <Footprints slot="icon" aria-hidden="true" className="size-5" />
+      {recluta.titulo}
+    </SectionHeading>
+    {recluta.texto && <p data-reveal class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{recluta.texto}</p>}
 
     <ul class="mt-14 border-t border-border">
       {
@@ -43,7 +48,7 @@ const { recluta } = Astro.props;
     background-size: 0% 0.14em;
   }
   :global(.motion-ok) [data-objection]:not([data-revealed]) > p:last-child {
-    opacity: 0.35;
+    opacity: 0.75;
     transform: translateY(12px);
   }
 </style>
@@ -53,6 +58,6 @@ const { recluta } = Astro.props;
   import { easeOutExpo, onReveal } from '@/lib/reveal';
 
   onReveal('#recluta [data-objection]', (row) => {
-    animate(row.lastElementChild!, { opacity: [0.35, 1], transform: ['translateY(12px)', 'none'] }, { duration: 0.8, delay: 0.55, ease: easeOutExpo });
+    animate(row.lastElementChild!, { opacity: [0.75, 1], transform: ['translateY(12px)', 'none'] }, { duration: 0.8, delay: 0.55, ease: easeOutExpo });
   }, 0.6);
 </script>

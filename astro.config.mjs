@@ -14,7 +14,7 @@ export default defineConfig({
   site: 'https://the-warriors-box.yeinsdavid09.workers.dev',
   output: 'static',
 
-  // Self-hosted at build time. Display: condensed bib numerals; body: Archivo (D-017).
+  // Self-hosted at build time. Display: condensed bib numerals; body: Archivo (DESIGN.md).
   fonts: [
     {
       provider: fontProviders.google(),
@@ -35,6 +35,14 @@ export default defineConfig({
   ],
   integrations: [
     react(),
+    {
+      name: 'warn-missing-site',
+      hooks: {
+        'astro:config:done': ({ config, logger }) => {
+          if (!config.site) logger.warn('`site` is not set: no canonical, hreflang, og:image or sitemap. Set it before delivery.');
+        },
+      },
+    },
     sitemap({
       i18n: {
         defaultLocale,

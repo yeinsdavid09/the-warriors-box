@@ -1,0 +1,23 @@
+---
+// "See more" link at the bottom of a cover, pointing to the section below (D-019).
+import { ChevronDown } from 'lucide-react';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  href: string;
+}
+
+const { locale, href } = Astro.props;
+const ui = useTranslations(locale);
+---
+
+<a
+  href={href}
+  data-attention
+  class="absolute bottom-3 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-1.5 px-3 font-heading text-lg font-bold text-foreground uppercase hover:text-primary"
+>
+  {ui.scrollHint}
+  <ChevronDown aria-hidden="true" className="motion-nudge-y size-5" />
+</a>

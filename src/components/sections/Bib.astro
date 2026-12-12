@@ -1,8 +1,9 @@
 ---
 // The recruit bib: the page's signature object. The CTA is the bib's tear-off stub,
 // so asking for the trial class reads as tearing off your entry ticket.
-import { MessageCircle, Scissors } from 'lucide-react';
+import { Scissors } from 'lucide-react';
 import { cn } from 'cn';
+import CtaLink from '@/components/layout/CtaLink.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -49,16 +50,14 @@ const ui = useTranslations(locale);
     <Scissors class="absolute -top-3 left-4 size-5 -rotate-90 bg-bib text-bib-foreground/60" />
   </div>
 
-  <a
+  {/* The stub has its own hover (the tear below), so CtaLink's lift and shadow are turned off. */}
+  <CtaLink
+    locale={locale}
     href={whatsappUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="stub group flex min-h-16 items-center justify-between gap-3 rounded-b-md bg-primary px-6 py-4 font-heading text-xl font-extrabold tracking-wide text-primary-foreground uppercase transition-[transform,background-color] duration-300 ease-out hover:bg-primary/90 focus-visible:outline-offset-4 motion-reduce:transition-none"
+    class="stub flex h-auto min-h-16 justify-start gap-2 rounded-t-none rounded-b-md border-0 px-5 py-4 font-heading text-lg font-extrabold tracking-wide whitespace-normal uppercase sm:gap-3 sm:px-6 sm:text-xl transition-[transform,background-color] duration-300 ease-out hover:bg-primary/90 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring focus-visible:outline-solid motion-safe:hover:translate-y-0 motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-6 [&>span:last-child]:ml-auto"
   >
     {cta}
-    <MessageCircle aria-hidden="true" class="size-6 shrink-0" />
-    <span class="sr-only">{ui.opensInNewTab}</span>
-  </a>
+  </CtaLink>
 </div>
 
 <style>
@@ -73,10 +72,10 @@ const ui = useTranslations(locale);
   }
   /* The stub tilts away like a ticket being torn along the perforation. */
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .stub {
+    .bib :global(.stub) {
       transform-origin: 0 0;
     }
-    .stub:hover {
+    .bib :global(.stub:hover) {
       transform: translateY(3px) rotate(1.2deg);
     }
   }

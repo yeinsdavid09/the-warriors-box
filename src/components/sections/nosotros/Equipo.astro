@@ -3,6 +3,8 @@
 // colors, so the roster still reads as finished until the real photo arrives.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { Handshake } from 'lucide-react';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -15,10 +17,13 @@ const { locale, equipo } = Astro.props;
 const ui = useTranslations(locale);
 ---
 
-<section id="equipo" class="scroll-mt-16 bg-muted py-24 sm:py-32">
+<section id="equipo" aria-labelledby="equipo-title" class="scroll-mt-16 bg-muted py-24 sm:py-32">
   <div class="mx-auto max-w-6xl px-6 lg:pl-20">
-    <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{equipo.titulo}</h2>
-    {equipo.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{equipo.texto}</p>}
+    <SectionHeading id="equipo-title">
+      <Handshake slot="icon" aria-hidden="true" className="size-5" />
+      {equipo.titulo}
+    </SectionHeading>
+    {equipo.texto && <p data-reveal class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{equipo.texto}</p>}
 
     <ul class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3" data-roster>
       {

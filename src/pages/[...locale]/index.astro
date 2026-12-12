@@ -14,6 +14,8 @@ import Planes from '@/components/sections/Planes.astro';
 import Preguntas from '@/components/sections/Preguntas.astro';
 import Cierre from '@/components/sections/Cierre.astro';
 import { localizePath, locales, localeSegment, type Locale } from '@/i18n/config';
+import { siteConfig } from '@/config/site';
+import { businessId } from '@/lib/structured-data';
 import { whatsappLink } from '@/lib/whatsapp';
 
 export const getStaticPaths = (() =>
@@ -34,10 +36,42 @@ const { seo, hero, recluta, modalidades, legion, horarios, planes, preguntas, ci
 const marca = settings.data.nombre;
 const whatsappUrl = whatsappLink(settings.data.whatsapp, settings.data.whatsapp_mensaje);
 const dorsal = { etiqueta: hero.dorsal_etiqueta, numero: hero.dorsal_numero, nota: hero.dorsal_nota };
+
+// Prices and questions as schema.org nodes, so search engines and AI assistants can quote them.
+const offer = (name: string, price: number, description?: string) => ({
+  '@type': 'Offer',
+  name,
+  description: description || undefined,
+  price,
+  priceCurrency: siteConfig.currency,
+  seller: { '@id': businessId(Astro.site) },
+});
+const offers = {
+  '@type': 'OfferCatalog',
+  name: planes.titulo,
+  itemListElement: [
+    offer(planes.cortesia.titulo, 0, planes.cortesia.texto),
+    ...planes.items.map((plan) => offer(plan.nombre, plan.precio, [plan.unidad, plan.condicion].filter(Boolean).join('. '))),
+  ],
+};
+const faq = preguntas && {
+  '@type': 'FAQPage',
+  mainEntity: preguntas.items.map((item) => ({
+    '@type': 'Question',
+    name: item.pregunta,
+    acceptedAnswer: { '@type': 'Answer', text: item.respuesta },
+  })),
+};
 ---
 
-<Base locale={locale} title={seo?.titulo} description={seo?.descripcion ?? hero.subtitulo} image={seo?.imagen}>
-  <Hero locale={locale} hero={hero} marca={marca} whatsappUrl={whatsappUrl} />
+<Base
+  locale={locale}
+  title={seo?.titulo}
+  description={seo?.descripcion ?? hero.subtitulo}
+  image={seo?.imagen}
+  structuredData={faq ? [offers, faq] : [offers]}
+>
+  <Hero locale={locale} hero={hero} marca={marca} whatsappUrl={whatsappUrl} nextHref="#recluta" />
   <Recluta recluta={recluta} />
   <Modalidades locale={locale} modalidades={modalidades} />
   <Legion legion={legion} nosotrosHref={localizePath('/nosotros/', locale)} />

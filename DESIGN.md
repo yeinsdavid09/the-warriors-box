@@ -172,7 +172,7 @@ Small radii: `--radius` 0.375rem (6px) for photos, chips, panels and the bib; 3.
 ## Components
 
 ### Buttons
-- **Stub** (signature CTA): the bib's tear-off strip. Gold, carbon text, Big Shoulders 800 uppercase, 64px tall, a message icon at the end. On hover it tilts 1.2° and drops 3px like a ticket being torn.
+- **Stub** (signature CTA): the bib's tear-off strip. Gold, carbon text, Big Shoulders 800 uppercase, 64px tall, a message icon before the text and an arrow at the end. Built with the shared `CtaLink`. On hover it tilts 1.2° and drops 3px like a ticket being torn.
 - **Header button**: shadcn `buttonVariants({ size: 'lg' })` in gold.
 - **Text link**: gold, uppercase Big Shoulders, 2px underline offset 0.25em, arrow icon.
 
@@ -188,6 +188,9 @@ Tyvek panel, max 24rem wide, with a red header strip (brand name and the tagline
 ### Heat chip
 A Carbon Raised chip with a 1px rule: "HEAT n" label on top and the time as a title below. The last class of a block gets a gold 10% tint, a gold border and a gold note.
 
+### Section heading
+`SectionHeading`: the Headline plus one Lucide icon in a 44px outlined square (gold at 50%). From `lg` the icon sits in the left rail, so titles keep their alignment; below that it sits above the title. One per section, never inside rows or chips.
+
 ### Lane tape
 A 6px band, 3px gold over 3px red (`.lane-tape`), used as the start line above the heat sheet and the competition photos.
 
@@ -196,7 +199,7 @@ A 6px band, 3px gold over 3px red (`.lane-tape`), used as the start line above t
 ### Do:
 - **Do** use real photos of the box and its people, with descriptive alt text.
 - **Do** write UI copy in Spanish with *tú*, and keep "Familia Warriors" and "Go to the next level" as written.
-- **Do** start every reveal from a visible state (dimmed, offset or partly clipped) and finish with `easeOutExpo` (`[0.16, 1, 0.3, 1]`); respect `prefers-reduced-motion`.
+- **Do** start every reveal from a visible state (opacity 0.75 or more so text keeps AA contrast, offset, or partly clipped) and finish with `easeOutExpo` (`[0.16, 1, 0.3, 1]`); respect `prefers-reduced-motion`.
 - **Do** keep the headline (the LCP element) at full opacity from the first paint; animate it with transform only.
 - **Do** use theme tokens (`bg-primary`, `text-tape`, `bg-bib`, `bg-blood`), never literal colors, in components.
 

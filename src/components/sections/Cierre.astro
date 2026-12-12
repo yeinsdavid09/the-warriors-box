@@ -1,7 +1,9 @@
 ---
 // Closing call: the bib comes back, so the last thing on the page is the same entry ticket.
 import type { CollectionEntry } from 'astro:content';
+import { Flag } from 'lucide-react';
 import Bib from './Bib.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -17,12 +19,16 @@ const { locale, cierre, dorsal, marca, whatsappUrl } = Astro.props;
 const ui = useTranslations(locale);
 ---
 
-<section id="unete" class="scroll-mt-16 overflow-hidden border-t border-border py-24 sm:py-32">
+<section id="unete" aria-labelledby="unete-title" class="scroll-mt-16 overflow-hidden border-t border-border py-24 sm:py-32">
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:pl-20">
     <div>
-      <h2 class="max-w-[14ch] font-heading text-[clamp(3rem,8vw,6rem)] leading-[0.9] font-black text-balance uppercase">{cierre.titulo}</h2>
-      {cierre.texto && <p class="mt-6 max-w-[48ch] text-lg text-muted-foreground">{cierre.texto}</p>}
+      <SectionHeading id="unete-title" class="max-w-[14ch] text-[clamp(3rem,8vw,6rem)] leading-[0.9] sm:text-[clamp(3rem,8vw,6rem)]">
+      <Flag slot="icon" aria-hidden="true" className="size-5" />
+      {cierre.titulo}
+    </SectionHeading>
+      {cierre.texto && <p data-reveal class="mt-6 max-w-[48ch] text-lg text-muted-foreground">{cierre.texto}</p>}
     </div>
+    <div data-reveal class="w-full max-w-sm">
     <Bib
       locale={locale}
       etiqueta={dorsal.etiqueta}
@@ -32,7 +38,8 @@ const ui = useTranslations(locale);
       whatsappUrl={whatsappUrl}
       marca={marca}
       lema={ui.tagline}
-      class="justify-self-start lg:rotate-2"
+      class="lg:rotate-2"
     />
+    </div>
   </div>
 </section>

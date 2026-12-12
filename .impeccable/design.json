@@ -200,7 +200,7 @@
       },
       {
         "name": "reveal-start",
-        "value": "opacity 0.35 / translate 12-32px / clip-path inset(0 0 22% 0)",
+        "value": "opacity 0.75 / translate 12-32px / clip-path inset(0 0 22% 0)",
         "purpose": "Visible pre-reveal state; content is never hidden."
       }
     ],

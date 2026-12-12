@@ -9,6 +9,9 @@ export const siteConfig = {
   region: 'CO',
   /** schema.org PostalAddress parts added to the CMS street address in the JSON-LD (local SEO). */
   address: { addressLocality: 'Cali', addressRegion: 'Valle del Cauca', addressCountry: 'CO' },
-  /** Developer credit in the footer. Remove it to hide the credit. */
-  credit: { name: 'yeinsdavidllano', url: 'https://www.instagram.com/yeinsdavidllano/' },
+  /** Developer credit shown in every site's footer (D-018). Same for all clients. */
+  credit: {
+    handle: 'yeinsdavidllano',
+    url: 'https://instagram.com/yeinsdavidllano',
+  },
 } as const;

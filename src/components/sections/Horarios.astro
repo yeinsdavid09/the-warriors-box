@@ -1,6 +1,8 @@
 ---
 // Schedule as a competition heat sheet: one ruled row per day, each class a numbered heat.
 import type { CollectionEntry } from 'astro:content';
+import { CalendarClock } from 'lucide-react';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 
@@ -13,17 +15,20 @@ const { locale, horarios } = Astro.props;
 const ui = useTranslations(locale);
 ---
 
-<section id="horarios" class="scroll-mt-16 py-24 sm:py-32">
+<section id="horarios" aria-labelledby="horarios-title" class="scroll-mt-16 py-24 sm:py-32">
   <div class="mx-auto max-w-6xl px-6 lg:pl-20">
-    <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{horarios.titulo}</h2>
-    {horarios.texto && <p class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{horarios.texto}</p>}
+    <SectionHeading id="horarios-title">
+      <CalendarClock slot="icon" aria-hidden="true" className="size-5" />
+      {horarios.titulo}
+    </SectionHeading>
+    {horarios.texto && <p data-reveal class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{horarios.texto}</p>}
 
     <div class="lane-tape mt-14" aria-hidden="true"></div>
     <div class="divide-y divide-border border-b border-border">
       {
         horarios.bloques.map((bloque) => (
           <div class="grid gap-5 py-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10" data-heat-day>
-            <div>
+            <div data-reveal>
               <h3 class="font-heading text-3xl font-black uppercase sm:text-4xl">{bloque.dias}</h3>
               {bloque.nota && <p class="mt-2 max-w-[30ch] text-sm text-muted-foreground">{bloque.nota}</p>}
             </div>
@@ -49,7 +54,7 @@ const ui = useTranslations(locale);
       }
       {
         horarios.cerrado && (
-          <p class="flex items-center gap-3 py-6 font-heading text-2xl font-extrabold text-muted-foreground uppercase">
+          <p data-reveal class="flex items-center gap-3 py-6 font-heading text-2xl font-extrabold text-muted-foreground uppercase">
             <span class="rounded-sm bg-blood px-2 py-0.5 text-sm text-blood-foreground">{ui.closedLabel}</span>
             {horarios.cerrado}
           </p>
@@ -61,7 +66,7 @@ const ui = useTranslations(locale);
 
 <style>
   :global(.motion-ok) [data-heat-day]:not([data-revealed]) [data-heat] {
-    opacity: 0.35;
+    opacity: 0.75;
     transform: perspective(400px) rotateX(-40deg);
   }
 </style>
@@ -75,7 +80,7 @@ const ui = useTranslations(locale);
   onReveal('#horarios [data-heat-day]', (day) => {
     animate(
       day.querySelectorAll('[data-heat]'),
-      { opacity: [0.35, 1], transform: ['perspective(400px) rotateX(-40deg)', 'none'] },
+      { opacity: [0.75, 1], transform: ['perspective(400px) rotateX(-40deg)', 'none'] },
       { duration: 0.6, delay: stagger(0.05), ease: easeOutExpo },
     );
   }, 0.3);

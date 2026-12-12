@@ -13,6 +13,19 @@ Read `docs/PRD.md` before writing code, and `docs/DECISIONS.md` before changing 
 - Use theme tokens (`bg-background`, `text-foreground`, `bg-primary`...), never hard-coded colors, in shared components (D-013).
 - Do not hydrate shadcn overlays just to open/close: prefer native `<dialog>`/`popover` (D-012). For button-styled links use `buttonVariants()`, not `asChild`.
 - Quote YAML values containing ` #` (D-014).
+- Keep these conventions in every site built from this template (D-018), never remove them:
+  - footer copyright bar centered on mobile (`text-center`), left/right split from `sm`, with bottom room for the floating WhatsApp button;
+  - developer credit "Desarrollado por @yeinsdavidllano" linking to `https://instagram.com/yeinsdavidllano` (`siteConfig.credit`);
+  - language switcher shows a flag per language (Spain for `es`, USA for `en`) as inline SVG from `Flag.astro`, never emoji flags. This site is Spanish only, so it has no flags; bring `Flag.astro` from the template if a language is added;
+  - social links in the footer show an outline icon next to the network name, in the same Lucide style as the other icons, never filled brand logos (`SocialIcon.astro`).
+- Motion, icons, accessibility and SEO are standard in every site (D-019):
+  - every section reveals on scroll (`data-reveal` on blocks and cards; `motion-enter` above the fold) and opens with `SectionHeading.astro` plus an icon;
+  - WhatsApp calls to action use `CtaLink.astro`; anything clickable must look clickable on touch screens too, not only on hover;
+  - `data-attention` hints go on one main action per group, run 3 times and stop before 5 seconds (WCAG 2.2.2), never infinite;
+  - never hide content in the HTML or CSS waiting for JS: only scripts may change its starting state, and here it stays visible (dimmed, never opacity 0);
+  - never put `data-reveal` on an element already animated with `lib/reveal.ts`;
+  - icons are Lucide, `aria-hidden`, next to text;
+  - new sections add their schema.org nodes through the `structuredData` prop of `Base.astro`; keep `robots.txt` open to AI crawlers.
 - Sections are `.astro` components. Hydrate with React only what needs interaction, `client:visible` by default.
 - Respect `prefers-reduced-motion` in every animation.
 - Text the client or visitors see is in Spanish.

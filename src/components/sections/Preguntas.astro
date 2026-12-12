@@ -1,7 +1,8 @@
 ---
 // Frequently asked questions with native <details>: keyboard and screen-reader support without JS.
 import type { CollectionEntry } from 'astro:content';
-import { Plus } from 'lucide-react';
+import { CircleQuestionMark, Plus } from 'lucide-react';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
 
 interface Props {
   preguntas: NonNullable<CollectionEntry<'pages'>['data']['preguntas']>;
@@ -10,13 +11,16 @@ interface Props {
 const { preguntas } = Astro.props;
 ---
 
-<section id="preguntas" class="scroll-mt-16 py-24 sm:py-32">
+<section id="preguntas" aria-labelledby="preguntas-title" class="scroll-mt-16 py-24 sm:py-32">
   <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:pl-20">
-    <h2 class="font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl">{preguntas.titulo}</h2>
+    <SectionHeading id="preguntas-title">
+      <CircleQuestionMark slot="icon" aria-hidden="true" className="size-5" />
+      {preguntas.titulo}
+    </SectionHeading>
     <div class="border-t border-border">
       {
         preguntas.items.map((item) => (
-          <details class="group border-b border-border">
+          <details data-reveal class="group border-b border-border">
             <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-heading text-2xl font-extrabold uppercase marker:hidden hover:text-primary [&::-webkit-details-marker]:hidden">
               {item.pregunta}
               <Plus aria-hidden="true" class="size-6 shrink-0 text-tape transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none" />

@@ -1,0 +1,26 @@
+---
+// Section title with an optional icon, so every section opens the same way (D-019).
+// The icon sits above the title on small screens and in the left lane rail from lg up.
+// Pass it in the `icon` slot: <Tag slot="icon" aria-hidden="true" className="size-5" />
+import { cn } from 'cn';
+
+interface Props {
+  /** Id for the section's aria-labelledby. */
+  id: string;
+  /** Extra classes for the <h2>, e.g. a max width. */
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+---
+
+<div class="relative" data-reveal>
+  {
+    Astro.slots.has('icon') && (
+      <span class="mb-5 flex size-11 items-center justify-center rounded-md border border-tape/50 text-tape lg:absolute lg:top-1 lg:-left-14 lg:mb-0">
+        <slot name="icon" />
+      </span>
+    )
+  }
+  <h2 id={id} class={cn('font-heading text-5xl leading-[0.95] font-black text-balance uppercase sm:text-7xl', className)}><slot /></h2>
+</div>

@@ -16,7 +16,6 @@ interface Props {
 const { locale, settings, whatsappUrl } = Astro.props;
 const ui = useTranslations(locale);
 const year = new Date().getFullYear();
-const credit: { name: string; url: string } | undefined = siteConfig.credit;
 
 const networkNames: Record<string, string> = {
   instagram: 'Instagram',
@@ -30,12 +29,12 @@ const networkNames: Record<string, string> = {
 
 <footer id="contacto" class="scroll-mt-16 border-t border-border bg-muted/40">
   <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
-    <div>
+    <div data-reveal>
       <p class="font-heading text-lg font-semibold">{settings.nombre}</p>
       <p class="mt-3 text-sm text-muted-foreground">{settings.descripcion}</p>
     </div>
 
-    <div>
+    <div data-reveal>
       <h2 class="text-sm font-semibold">{ui.contact}</h2>
       <ul class="mt-3 space-y-2 text-sm text-muted-foreground">
         <li>
@@ -79,7 +78,7 @@ const networkNames: Record<string, string> = {
 
     {
       settings.horarios && settings.horarios.length > 0 && (
-        <div>
+        <div data-reveal>
           <h2 class="text-sm font-semibold">{ui.hours}</h2>
           <dl class="mt-3 space-y-3 text-sm">
             {settings.horarios.map((horario) => (
@@ -99,13 +98,13 @@ const networkNames: Record<string, string> = {
 
     {
       settings.redes && settings.redes.length > 0 && (
-        <div>
+        <div data-reveal>
           <h2 class="text-sm font-semibold">{ui.followUs}</h2>
           <ul class="mt-3 space-y-1 text-sm text-muted-foreground">
             {settings.redes.map((red) => (
               <li>
                 <a href={red.url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 hover:text-foreground">
-                  <SocialIcon red={red.red} class="size-4 shrink-0" />
+                  <SocialIcon network={red.red} />
                   {networkNames[red.red]}
                   <span class="sr-only">{ui.opensInNewTab}</span>
                 </a>
@@ -118,24 +117,24 @@ const networkNames: Record<string, string> = {
   </div>
 
   <div class="border-t border-border">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs text-muted-foreground sm:flex-row">
+    {/*
+      Centered on mobile, split left/right from sm up (D-018).
+      Extra bottom padding keeps the floating WhatsApp button from covering it.
+    */}
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 pt-4 pb-24 text-center text-xs text-muted-foreground sm:flex-row sm:text-left xl:pb-4">
       <p>© {year} {settings.nombre}. {ui.rights}</p>
-      {
-        credit && (
-          <p>
-            {ui.developedBy}{' '}
-            <a
-              href={credit.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4 hover:text-primary"
-            >
-              @{credit.name}
-              <span class="sr-only">{ui.opensInNewTab}</span>
-            </a>
-          </p>
-        )
-      }
+      <p>
+        {ui.developedBy}{' '}
+        <a
+          href={siteConfig.credit.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4 hover:text-primary"
+        >
+          @{siteConfig.credit.handle}
+          <span class="sr-only">{ui.opensInNewTab}</span>
+        </a>
+      </p>
       <LanguageSwitcher locale={locale} />
     </div>
   </div>
