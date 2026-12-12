@@ -1,7 +1,7 @@
 ---
 // Home: a sales funnel toward the free trial class on WhatsApp (PRODUCT.md, D-016).
-// Order: enlist (hero) → every warrior was a recruit → what the training is → the legion →
-// pick a heat → pick a category → questions → the bib again.
+// Order: enlist (hero) → every warrior started from zero → what the training is → the legion →
+// the coaches → pick a class → pick a category → questions → the bib again.
 import type { GetStaticPaths } from 'astro';
 import { getEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
@@ -9,6 +9,7 @@ import Hero from '@/components/sections/Hero.astro';
 import Recluta from '@/components/sections/Recluta.astro';
 import Modalidades from '@/components/sections/Modalidades.astro';
 import Legion from '@/components/sections/Legion.astro';
+import Coaches from '@/components/sections/Coaches.astro';
 import Horarios from '@/components/sections/Horarios.astro';
 import Planes from '@/components/sections/Planes.astro';
 import Preguntas from '@/components/sections/Preguntas.astro';
@@ -28,12 +29,14 @@ const { locale } = Astro.props as { locale: Locale };
 
 const settings = await getEntry('settings', `${locale}/general`);
 const home = await getEntry('pages', `${locale}/home`);
-if (!settings || !home) {
-  throw new Error(`Missing content for locale "${locale}": settings/${locale}/general.yaml or pages/${locale}/home.yaml`);
+const about = await getEntry('about', `${locale}/nosotros`);
+if (!settings || !home || !about) {
+  throw new Error(`Missing content for locale "${locale}": settings/${locale}/general.yaml, pages/${locale}/home.yaml or nosotros.yaml`);
 }
 
-const { seo, hero, recluta, modalidades, legion, horarios, planes, preguntas, cierre } = home.data;
+const { seo, hero, recluta, modalidades, legion, coaches, horarios, planes, preguntas, cierre } = home.data;
 const marca = settings.data.nombre;
+const nosotrosHref = localizePath('/nosotros/', locale);
 const whatsappUrl = whatsappLink(settings.data.whatsapp, settings.data.whatsapp_mensaje);
 const dorsal = { etiqueta: hero.dorsal_etiqueta, numero: hero.dorsal_numero, nota: hero.dorsal_nota };
 
@@ -71,11 +74,12 @@ const faq = preguntas && {
   image={seo?.imagen}
   structuredData={faq ? [offers, faq] : [offers]}
 >
-  <Hero locale={locale} hero={hero} marca={marca} whatsappUrl={whatsappUrl} nextHref="#recluta" />
+  <Hero locale={locale} hero={hero} marca={marca} whatsappUrl={whatsappUrl} nextHref="#desde-cero" />
   <Recluta recluta={recluta} />
   <Modalidades locale={locale} modalidades={modalidades} />
-  <Legion legion={legion} nosotrosHref={localizePath('/nosotros/', locale)} />
-  <Horarios locale={locale} horarios={horarios} />
+  <Legion legion={legion} nosotrosHref={nosotrosHref} />
+  <Coaches locale={locale} texts={coaches} coaches={about.data.equipo.coaches} href={`${nosotrosHref}#equipo`} />
+  <Horarios locale={locale} horarios={horarios} marca={marca} whatsapp={settings.data.whatsapp} />
   <Planes locale={locale} planes={planes} ctaText={hero.cta} whatsappUrl={whatsappUrl} />
   {preguntas && <Preguntas preguntas={preguntas} />}
   <Cierre locale={locale} cierre={cierre} dorsal={dorsal} marca={marca} whatsappUrl={whatsappUrl} />

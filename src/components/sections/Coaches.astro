@@ -1,0 +1,112 @@
+---
+// Coaches on the home page: a side-scrolling row where every card opens the full roster on
+// the about page (D-021). Native scroll snapping; the arrows only show when cards overflow.
+import type { CollectionEntry } from 'astro:content';
+import { ArrowLeft, ArrowRight, Handshake } from 'lucide-react';
+import CoachPhoto from './CoachPhoto.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import { buttonVariants } from '@/components/ui/button';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  texts: CollectionEntry<'pages'>['data']['coaches'];
+  coaches: CollectionEntry<'about'>['data']['equipo']['coaches'];
+  href: string;
+}
+
+const { locale, texts, coaches, href } = Astro.props;
+const ui = useTranslations(locale);
+const arrow = buttonVariants({ variant: 'outline', size: 'icon-lg', className: 'size-11 disabled:opacity-40' });
+---
+
+<section id="coaches" aria-labelledby="coaches-title" class="scroll-mt-16 overflow-hidden bg-muted py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6 lg:pl-20">
+    <SectionHeading id="coaches-title">
+      <Handshake slot="icon" aria-hidden="true" className="size-5" />
+      {texts.titulo}
+    </SectionHeading>
+    {texts.texto && <p data-reveal class="mt-6 max-w-[60ch] text-lg text-muted-foreground">{texts.texto}</p>}
+
+    {/* Bleeds to the right edge on small screens, so the next card peeks in and invites the swipe. */}
+    <ul
+      data-reveal
+      data-coach-track
+      class="-mr-6 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pt-1 pr-6 pb-4 pl-1 -ml-1 scroll-pl-1 lg:mr-0 lg:gap-6 lg:pr-1"
+    >
+      {
+        coaches.map((coach, index) => (
+          <li class="w-[76%] shrink-0 snap-start sm:w-[44%] lg:w-[calc((100%-3rem)/3)]">
+            <a href={href} class="group block rounded-md">
+              <CoachPhoto locale={locale} coach={coach} lane={index + 1} sizes="(min-width: 1024px) 20rem, (min-width: 640px) 44vw, 76vw" />
+              <span class="mt-5 flex items-center justify-between gap-3 border-b border-border pb-4 group-hover:border-tape">
+                <span>
+                  <span class="block font-heading text-4xl leading-none font-black uppercase">{coach.nombre}</span>
+                  <span class="mt-1 block font-heading text-lg font-bold text-primary uppercase">{coach.rol}</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="size-6 shrink-0 text-tape motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href={href}
+        data-attention
+        class={buttonVariants({
+          variant: 'outline',
+          className: 'h-12 gap-2 border-tape bg-transparent px-5 font-heading text-xl font-extrabold text-primary uppercase hover:bg-tape/15 hover:text-primary',
+        })}
+      >
+        {texts.enlace}
+        <ArrowRight aria-hidden="true" className="motion-nudge-x size-5" />
+      </a>
+      <div class="flex gap-2" data-coach-arrows hidden>
+        <button type="button" class={arrow} aria-label={ui.previousCoaches} data-direction="-1"><ArrowLeft aria-hidden="true" className="size-5" /></button>
+        <button type="button" class={arrow} aria-label={ui.nextCoaches} data-direction="1"><ArrowRight aria-hidden="true" className="size-5" /></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-coach-track] {
+    scrollbar-width: none;
+  }
+  [data-coach-arrows][hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  import { prefersReducedMotion } from '@/lib/reveal';
+
+  const track = document.querySelector<HTMLElement>('[data-coach-track]');
+  const arrows = document.querySelector<HTMLElement>('[data-coach-arrows]');
+
+  if (track && arrows) {
+    const buttons = arrows.querySelectorAll<HTMLButtonElement>('[data-direction]');
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      arrows.hidden = max <= 8;
+      buttons.forEach((button) => {
+        button.disabled = button.dataset.direction === '1' ? track.scrollLeft >= max - 8 : track.scrollLeft <= 8;
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const card = track.firstElementChild as HTMLElement;
+        track.scrollBy({ left: Number(button.dataset.direction) * card.offsetWidth, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  }
+</script>

@@ -11,9 +11,9 @@ interface Props {
 const { recluta } = Astro.props;
 ---
 
-<section id="recluta" aria-labelledby="recluta-title" class="scroll-mt-16 py-24 sm:py-32">
+<section id="desde-cero" aria-labelledby="desde-cero-title" class="scroll-mt-16 py-24 sm:py-32">
   <div class="mx-auto max-w-6xl px-6 lg:pl-20">
-    <SectionHeading id="recluta-title" class="max-w-[16ch]">
+    <SectionHeading id="desde-cero-title" class="max-w-[16ch]">
       <Footprints slot="icon" aria-hidden="true" className="size-5" />
       {recluta.titulo}
     </SectionHeading>
@@ -57,7 +57,7 @@ const { recluta } = Astro.props;
   import { animate } from 'motion/mini';
   import { easeOutExpo, onReveal } from '@/lib/reveal';
 
-  onReveal('#recluta [data-objection]', (row) => {
+  onReveal('#desde-cero [data-objection]', (row) => {
     animate(row.lastElementChild!, { opacity: [0.75, 1], transform: ['translateY(12px)', 'none'] }, { duration: 0.8, delay: 0.55, ease: easeOutExpo });
   }, 0.6);
 </script>

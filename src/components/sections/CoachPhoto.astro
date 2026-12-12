@@ -1,0 +1,42 @@
+---
+// A coach's portrait with the lane tag. Without a photo it shows a large initial in the
+// brand colors, so the roster still reads as finished until the real photo arrives.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+  coach: CollectionEntry<'about'>['data']['equipo']['coaches'][number];
+  lane: number;
+  sizes: string;
+}
+
+const { locale, coach, lane, sizes } = Astro.props;
+const ui = useTranslations(locale);
+---
+
+<div class="relative overflow-hidden rounded-md">
+  {
+    coach.foto ? (
+      <Image
+        src={coach.foto}
+        alt={coach.foto_alt ?? coach.nombre}
+        widths={[360, 560, 800]}
+        sizes={sizes}
+        class="aspect-[4/5] w-full object-cover object-top"
+      />
+    ) : (
+      <div aria-hidden="true" class="flex aspect-[4/5] w-full items-center justify-center bg-background">
+        <span class="font-heading text-[12rem] leading-none font-black text-primary">{coach.nombre.charAt(0)}</span>
+      </div>
+    )
+  }
+  <p
+    aria-hidden="true"
+    class="tabular absolute top-0 left-0 rounded-br-md bg-background px-4 py-2 font-heading text-sm font-bold tracking-wide text-tape uppercase"
+  >
+    {ui.lane} {lane}
+  </p>
+</div>

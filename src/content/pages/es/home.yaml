@@ -7,11 +7,11 @@ hero:
   cta: Pide tu clase de cortesía
   fondo: ../../../assets/uploads/legion-bandera.jpg
   fondo_alt: Grupo de atletas de The Warriors Box posando con la bandera del box
-  dorsal_etiqueta: Recluta
+  dorsal_etiqueta: Warrior
   dorsal_numero: "001"
   dorsal_nota: Sin experiencia previa
 recluta:
-  titulo: Todo guerrero empezó como recluta
+  titulo: Todo guerrero empezó desde cero
   texto: Nadie llega sabiendo. Cada ejercicio se adapta a tu nivel y un coach te corrige en cada repetición.
   cambios:
     - antes: Nunca he hecho CrossFit
@@ -62,10 +62,13 @@ legion:
       foto_alt: Atletas con la bandera de The Warriors Box en una competencia
     - foto: ../../../assets/uploads/legion-noche-grupo.jpg
       foto_alt: Grupo de la clase de la noche
-  enlace: Conoce a los coaches
+coaches:
+  titulo: Conoce a tus coaches
+  texto: Ellos te reciben en tu primera clase y te acompañan en cada entrenamiento.
+  enlace: Conoce más de ellos
 horarios:
-  titulo: Escoge tu heat
-  texto: Clases cada hora, en la mañana y en la tarde. Escoge la que mejor te quede.
+  titulo: Escoge tu team
+  texto: Clases cada hora, en la mañana y en la tarde. Toca la hora que mejor te quede y agéndala por WhatsApp.
   bloques:
     - dias: Lunes a viernes
       clases:
@@ -90,19 +93,23 @@ horarios:
         - hora: 10:00 a. m.
         - hora: 11:00 a. m. – 12:30 p. m.
           nota: Última clase
+          avanzados: true
+      nota: La última clase es solo para avanzados.
     - dias: Festivos
       clases:
         - hora: 9:00 a. m.
         - hora: 10:00 a. m.
         - hora: 11:00 a. m. – 12:30 p. m.
           nota: Última clase
+          avanzados: true
+      nota: La última clase es solo para avanzados.
   cerrado: Domingos no hay clases
 planes:
   titulo: Escoge tu categoría
   texto: Precios en pesos colombianos. Pregúntanos por WhatsApp cuál te conviene.
   cortesia:
     titulo: Tu primera clase es gratis
-    texto: Escríbenos por WhatsApp, escoge tu heat y ven a probar. Sin compromiso.
+    texto: Escríbenos por WhatsApp, escoge tu team y ven a probar. Sin compromiso.
   items:
     - nombre: CrossFit
       precio: 150000
@@ -141,7 +148,7 @@ planes:
       unidad: por clase
       destacado: false
 preguntas:
-  titulo: Preguntas de recluta
+  titulo: Antes de tu primera clase
   items:
     - pregunta: ¿Necesito experiencia o estar en forma?
       respuesta: No. Todos los ejercicios se adaptan a tu nivel. Empiezas con poco peso y el coach te enseña la técnica desde cero.
@@ -153,5 +160,5 @@ preguntas:
       respuesta: "En la Carrera 1 # 62-00, al lado del Dollarcity de la 1ra, en Cali."
 cierre:
   titulo: Tu dorsal te está esperando
-  texto: Escríbenos, escoge tu heat y ven a tu primera clase. El resto lo hacemos juntos.
+  texto: Escríbenos, escoge tu team y ven a tu primera clase. El resto lo hacemos juntos.
   cta: Pide tu clase de cortesía

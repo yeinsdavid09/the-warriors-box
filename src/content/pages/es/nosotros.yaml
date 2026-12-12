@@ -30,6 +30,9 @@ equipo:
     - nombre: Victor
       rol: Coach
       bio: Dirige las clases, corrige cada movimiento y empuja al grupo a terminar el entrenamiento juntos.
+    - nombre: Lina
+      rol: Coach
+      bio: Te acompaña en cada clase, cuida tu técnica y te anima a dar un paso más.
 competencia:
   titulo: Competimos juntos
   texto: Llevamos la bandera del box a competencias en las categorías Scaled, Intermedio y Funcional. Competir es opcional. El apoyo del equipo, no.

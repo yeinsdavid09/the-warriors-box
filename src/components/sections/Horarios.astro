@@ -1,18 +1,28 @@
 ---
-// Schedule as a competition heat sheet: one ruled row per day, each class a numbered heat.
+// Schedule as a competition sheet: one ruled row per day, each class a numbered team.
+// Every class opens WhatsApp with that day and time already written (D-021).
 import type { CollectionEntry } from 'astro:content';
-import { CalendarClock } from 'lucide-react';
+import { CalendarClock, MessageCircle } from 'lucide-react';
 import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
+import { whatsappLink } from '@/lib/whatsapp';
 
 interface Props {
   locale: Locale;
   horarios: CollectionEntry<'pages'>['data']['horarios'];
+  marca: string;
+  whatsapp: string;
 }
 
-const { locale, horarios } = Astro.props;
+const { locale, horarios, marca, whatsapp } = Astro.props;
 const ui = useTranslations(locale);
+
+const bookingUrl = (dia: string, hora: string, avanzados: boolean) => {
+  const time = avanzados ? `${hora} (${ui.advancedOnly.toLowerCase()})` : hora;
+  const values: Record<string, string> = { marca, dia, hora: time };
+  return whatsappLink(whatsapp, ui.bookMessage.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? ''));
+};
 ---
 
 <section id="horarios" aria-labelledby="horarios-title" class="scroll-mt-16 py-24 sm:py-32">
@@ -34,18 +44,33 @@ const ui = useTranslations(locale);
             </div>
             <ol class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
               {bloque.clases.map((clase, index) => (
-                <li
-                  class:list={[
-                    'flex min-h-20 flex-col justify-between rounded-md border px-3 py-2.5',
-                    clase.nota ? 'border-tape/60 bg-tape/10' : 'border-border bg-card',
-                  ]}
-                  data-heat
-                >
-                  <span class="tabular font-heading text-xs font-bold tracking-wide text-muted-foreground uppercase">
-                    {ui.heat} {index + 1}
-                  </span>
-                  <span class="tabular font-heading text-xl leading-tight font-extrabold">{clase.hora}</span>
-                  {clase.nota && <span class="text-xs font-medium text-tape">{clase.nota}</span>}
+                <li class="flex" data-heat>
+                  <a
+                    href={bookingUrl(bloque.dias, clase.hora, clase.avanzados)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class:list={[
+                      'flex min-h-20 w-full flex-col justify-between gap-1 rounded-md border px-3 py-2.5 transition-colors hover:border-tape hover:bg-tape/15',
+                      clase.nota ? 'border-tape/60 bg-tape/10' : 'border-border bg-card',
+                    ]}
+                  >
+                    <span class="flex items-start justify-between gap-2">
+                      <span class="tabular font-heading text-xs font-bold tracking-wide text-muted-foreground uppercase">
+                        {ui.team} {index + 1}
+                      </span>
+                      <MessageCircle aria-hidden="true" className="size-4 shrink-0 text-tape" />
+                    </span>
+                    <span class="tabular font-heading text-xl leading-tight font-extrabold">{clase.hora}</span>
+                    {clase.nota && <span class="text-xs font-medium text-tape">{clase.nota}</span>}
+                    {clase.avanzados && (
+                      <span class="self-start rounded-sm bg-blood px-1.5 py-0.5 font-heading text-sm leading-tight font-bold text-blood-foreground uppercase">
+                        {ui.advancedOnly}
+                      </span>
+                    )}
+                    <span class="sr-only">
+                      {bloque.dias}. {ui.bookClass} {ui.opensInNewTab}
+                    </span>
+                  </a>
                 </li>
               ))}
             </ol>

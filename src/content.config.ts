@@ -127,6 +127,12 @@ const pages = defineCollection({
           .optional(),
         enlace: z.string().max(40).optional(),
       }),
+      // Only the section's text: the coaches come from nosotros.yaml (D-021).
+      coaches: z.strictObject({
+        titulo: z.string().min(1).max(70),
+        texto: z.string().max(200).optional(),
+        enlace: z.string().min(1).max(40),
+      }),
       horarios: z.strictObject({
         titulo: z.string().max(70),
         texto: z.string().max(200).optional(),
@@ -139,6 +145,7 @@ const pages = defineCollection({
                   z.strictObject({
                     hora: z.string().min(1).max(30),
                     nota: z.string().max(40).optional(),
+                    avanzados: z.boolean().default(false),
                   }),
                 )
                 .min(1),

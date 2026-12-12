@@ -1,12 +1,10 @@
 ---
-// The coaches as a start list. A coach without a photo shows a large initial in the brand
-// colors, so the roster still reads as finished until the real photo arrives.
-import { Image } from 'astro:assets';
+// The coaches as a start list.
 import type { CollectionEntry } from 'astro:content';
 import { Handshake } from 'lucide-react';
 import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/ui';
+import CoachPhoto from '@/components/sections/CoachPhoto.astro';
 
 interface Props {
   locale: Locale;
@@ -14,7 +12,6 @@ interface Props {
 }
 
 const { locale, equipo } = Astro.props;
-const ui = useTranslations(locale);
 ---
 
 <section id="equipo" aria-labelledby="equipo-title" class="scroll-mt-16 bg-muted py-24 sm:py-32">
@@ -29,27 +26,7 @@ const ui = useTranslations(locale);
       {
         equipo.coaches.map((coach, index) => (
           <li class="flex flex-col" data-coach>
-            <div class="relative overflow-hidden rounded-md">
-              {coach.foto ? (
-                <Image
-                  src={coach.foto}
-                  alt={coach.foto_alt ?? coach.nombre}
-                  widths={[360, 560, 800]}
-                  sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
-                  class="aspect-[4/5] w-full object-cover object-top"
-                />
-              ) : (
-                <div aria-hidden="true" class="flex aspect-[4/5] w-full items-center justify-center bg-background">
-                  <span class="font-heading text-[12rem] leading-none font-black text-primary">{coach.nombre.charAt(0)}</span>
-                </div>
-              )}
-              <p
-                aria-hidden="true"
-                class="tabular absolute top-0 left-0 rounded-br-md bg-background px-4 py-2 font-heading text-sm font-bold tracking-wide text-tape uppercase"
-              >
-                {ui.lane} {index + 1}
-              </p>
-            </div>
+            <CoachPhoto locale={locale} coach={coach} lane={index + 1} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw" />
             <h3 class="mt-6 font-heading text-5xl leading-none font-black uppercase">{coach.nombre}</h3>
             <p class="mt-2 font-heading text-xl font-bold text-primary uppercase">{coach.rol}</p>
             {coach.bio && <p class="mt-4 max-w-[46ch] text-muted-foreground">{coach.bio}</p>}

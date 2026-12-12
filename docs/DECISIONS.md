@@ -142,3 +142,8 @@ Registro de decisiones técnicas. La más reciente va al final.
 - **Contexto:** sin un archivo de configuración, `wrangler deploy` detecta Astro y en cada build agrega `@astrojs/cloudflare` y genera su propio `wrangler.jsonc`. El 2026-12-11 una versión nueva del adaptador dejó de aceptar ese archivo y el despliegue falló sin que el código del sitio tuviera errores.
 - **Decisión:** el repo trae `wrangler.jsonc` con solo archivos estáticos (`assets.directory: ./dist`) y la página 404. El sitio no usa el adaptador, porque no tiene código de servidor.
 - **`name` tiene que ser igual al nombre del Worker** en Cloudflare. Si no, se despliega en otro Worker.
+
+## D-021 · Ajustes pedidos por el box (2026-12-11)
+- **Palabras:** "recluta" no se usa, porque en Colombia suena a soldado de bajo rango. El dorsal dice "Warrior" y la sección dice "Todo guerrero empezó desde cero". "Heat" pasa a ser "Team" en todo lo visible. En el código, la clave `recluta` del CMS se conserva para no migrar contenido.
+- **Horarios:** cada clase abre WhatsApp con el día y la hora ya escritos. El mensaje está en `bookMessage` (`src/i18n/ui.ts`). `avanzados` marca las clases que no son para principiantes.
+- **Coaches en el inicio:** el enlace junto a las fotos de la comunidad pasaba desapercibido. Ahora hay una sección propia que se desliza y lleva a `/nosotros/#equipo`. Las personas se editan una sola vez, en Nosotros.

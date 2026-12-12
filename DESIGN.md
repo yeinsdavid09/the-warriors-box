@@ -183,13 +183,16 @@ There are no cards. Content sits in ruled rows (`border-b border-border`). The t
 Shared starter header: fixed, carbon at 80% with backdrop blur, logo left, links center, gold button right; a native `<dialog>` drawer on mobile.
 
 ### Bib (signature component)
-Tyvek panel, max 24rem wide, with a red header strip (brand name and the tagline "Go to the next level"), the label "RECLUTA", an oversized tabular carbon number, a note, the perforation and the stub. It is tilted -2° in the hero and +2° in the closing section. It appears exactly twice per page: at the first viewport and at the close.
+Tyvek panel, max 24rem wide, with a red header strip (brand name and the tagline "Go to the next level"), the label "WARRIOR", an oversized tabular carbon number, a note, the perforation and the stub. It is tilted -2° in the hero and +2° in the closing section. It appears exactly twice per page: at the first viewport and at the close.
 
 ### Heat chip
-A Carbon Raised chip with a 1px rule: "HEAT n" label on top and the time as a title below. The last class of a block gets a gold 10% tint, a gold border and a gold note.
+A Carbon Raised chip with a 1px rule: "TEAM n" label on top and the time as a title below. The whole chip is a link that opens WhatsApp with that day and time written, so it carries a small gold message icon. Classes for advanced athletes add a Lane Red tag. The last class of a block gets a gold 10% tint, a gold border and a gold note.
 
 ### Section heading
 `SectionHeading`: the Headline plus one Lucide icon in a 44px outlined square (gold at 50%). From `lg` the icon sits in the left rail, so titles keep their alignment; below that it sits above the title. One per section, never inside rows or chips.
+
+### Coaches row
+A side-scrolling row of portraits on the home page (one and a peek on phones, all three on desktop). Each card and the gold outlined button open the roster on the about page. Arrows only show when the cards overflow.
 
 ### Lane tape
 A 6px band, 3px gold over 3px red (`.lane-tape`), used as the start line above the heat sheet and the competition photos.

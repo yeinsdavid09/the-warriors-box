@@ -138,11 +138,11 @@ collections:
               - { name: cta, label: Texto del botón de WhatsApp, widget: string, i18n: true, maxlength: 30, hint: 'Máximo 30 caracteres. Ejemplo: Pide tu clase de cortesía' }
               - { name: fondo, label: Foto de fondo, widget: image, i18n: duplicate, hint: 'Una foto grupal horizontal o vertical, mínimo 1600 px y máximo 5 MB.' }
               - { name: fondo_alt, label: Descripción de la foto, widget: string, i18n: true, hint: 'Describe la foto para personas que no pueden verla.' }
-              - { name: dorsal_etiqueta, label: Texto superior del dorsal, widget: string, i18n: true, maxlength: 16, hint: 'Ejemplo: RECLUTA' }
+              - { name: dorsal_etiqueta, label: Texto superior del dorsal, widget: string, i18n: true, maxlength: 16, hint: 'Ejemplo: WARRIOR' }
               - { name: dorsal_numero, label: Número del dorsal, widget: string, i18n: duplicate, maxlength: 6, hint: 'El número grande. Ejemplo: 001' }
               - { name: dorsal_nota, label: Nota del dorsal, widget: string, i18n: true, required: false, maxlength: 60 }
           - name: recluta
-            label: Todo guerrero empezó como recluta
+            label: Todo guerrero empezó desde cero
             widget: object
             i18n: true
             fields:
@@ -201,8 +201,16 @@ collections:
                   - { name: valor, label: Valor, widget: string, i18n: true, maxlength: 12, hint: 'Corto. Ejemplo: 5 años' }
                   - { name: texto, label: Texto, widget: string, i18n: true, maxlength: 60 }
               - { name: enlace, label: Texto del enlace a Nosotros, widget: string, i18n: true, required: false, maxlength: 40 }
+          - name: coaches
+            label: Coaches en el inicio (las personas se editan en Nosotros)
+            widget: object
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true, maxlength: 70 }
+              - { name: texto, label: Texto, widget: text, i18n: true, required: false, maxlength: 200 }
+              - { name: enlace, label: Texto del botón a Nosotros, widget: string, i18n: true, maxlength: 40 }
           - name: horarios
-            label: Horarios (heats)
+            label: Horarios
             widget: object
             i18n: true
             fields:
@@ -223,6 +231,7 @@ collections:
                     fields:
                       - { name: hora, label: Hora, widget: string, i18n: true, maxlength: 30, hint: 'Ejemplo: 5:00 a. m.' }
                       - { name: nota, label: Nota, widget: string, i18n: true, required: false, maxlength: 40, hint: 'Ejemplo: Última clase' }
+                      - { name: avanzados, label: Solo para avanzados, widget: boolean, i18n: duplicate, required: false, default: false }
                   - { name: nota, label: Nota del día, widget: string, i18n: true, required: false, maxlength: 140 }
               - { name: cerrado, label: Días sin servicio, widget: string, i18n: true, required: false, maxlength: 60, hint: 'Ejemplo: Domingos no tenemos servicio' }
           - name: planes
