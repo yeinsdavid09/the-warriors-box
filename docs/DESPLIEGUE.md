@@ -39,6 +39,8 @@ El `id` usa de 1 a 32 caracteres en minúsculas, números y guiones. La respuest
 - `src/config/site.ts`: `schemaType`, `currency`, `region`.
 
 ### 4. Cloudflare: el sitio
+Poner en `wrangler.jsonc` el mismo `name` que tendrá el Worker en Cloudflare (D-020). Sin ese archivo, cada build genera su propia configuración y puede fallar.
+
 Conectar el repo en Cloudflare. Build: `npm run build` · salida: `dist`. Activar la notificación de deploy fallido (D-004).
 
 ### 5. Asistente de Additions

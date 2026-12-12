@@ -137,3 +137,8 @@ Registro de decisiones técnicas. La más reciente va al final.
   - `CtaLink` también es el talón del dorsal y el botón de la clase de cortesía, con su diseño propio.
   - Datos estructurados: `OfferCatalog` y `FAQPage` en el inicio; `AboutPage` y `Person` (coaches) en Nosotros. `llms.txt` suma planes, preguntas y mapa.
   - Los horarios no van como `openingHoursSpecification`, porque en el CMS son texto libre y convertirlos podría publicar horas equivocadas.
+
+## D-020 · `wrangler.jsonc` propio para el despliegue (2026-12-11)
+- **Contexto:** sin un archivo de configuración, `wrangler deploy` detecta Astro y en cada build agrega `@astrojs/cloudflare` y genera su propio `wrangler.jsonc`. El 2026-12-11 una versión nueva del adaptador dejó de aceptar ese archivo y el despliegue falló sin que el código del sitio tuviera errores.
+- **Decisión:** el repo trae `wrangler.jsonc` con solo archivos estáticos (`assets.directory: ./dist`) y la página 404. El sitio no usa el adaptador, porque no tiene código de servidor.
+- **`name` tiene que ser igual al nombre del Worker** en Cloudflare. Si no, se despliega en otro Worker.
